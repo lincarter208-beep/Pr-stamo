@@ -1,3 +1,4 @@
+window.LIN_CONTENIDO = [
 {id:279246,type:"serie",modo:"serie",title:"La emperatriz divorciada",command:"go:s46",se:1,ep:1},
 {id:90462,type:"serie",modo:"serie",title:"Chucky",command:"go:s45",se:1,ep:1},
 {id:290232,type:"serie",modo:"serie",title:"No tengo miedo",command:"go:s41",se:1,ep:1},
@@ -185,3 +186,4 @@
 
 {id:1396,type:"serie",modo:"serie",title:"Serie 1396",command:"go:s50",se:1,ep:1},
 {id:76617,type:"movie",modo:"mp4_manual",title:"La masacre de Texas 3D",url:"https://hugh.cdn.rumble.cloud/video/fwe2/8b/s8/2/e/L/B/h/eLBhB.aaa.mp4",backdrop:"https://media.themoviedb.org/t/p/w1000_and_h563_face/vTQ6fbyampB4lPwqIWRrsdBBxO0.jpg"}
+];
