@@ -1,0 +1,1720 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080a10"><title>L!N MOVIES</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lincarter208-beep/Reproductor@main/style.css?v=3">
+</head><body>
+<header><div class="logo">L!N <span>MOVIES</span></div><div class="header-actions">
+<button class="icon-btn" onclick="toggleSearch()" aria-label="Buscar">⌕</button><button class="icon-btn" onclick="toggleMenu()" aria-label="Menú">•••</button></div></header>
+<div id="menu" class="hidden">
+
+<button
+  id="btnActualizarContenido"
+  style="
+    display:flex;
+    width:100%;
+    min-height:46px;
+    box-sizing:border-box;
+    align-items:center;
+    justify-content:center;
+    padding:14px 10px;
+    margin:5px 0 10px;
+    background:#181f2b;
+    color:#ffffff;
+    border:1px solid #ed2638;
+    border-radius:10px;
+    font-family:Arial,sans-serif;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:.5px;
+    cursor:pointer;
+  "
+>
+  ↻ ACTUALIZAR CONTENIDO
+</button>
+
+<button onclick="location.href='go:infoTV'" style="
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 16px;
+  margin:5px 0;
+  background:#111722;
+  color:#fff;
+  border:1px solid #252e3c;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+  text-align:left;
+  cursor:pointer;
+">
+  <span style="font-size:21px;">📺</span>
+  <span style="flex:1;">Conectar TV</span>
+  <span style="color:#ed2638;font-size:18px;">›</span>
+</button>
+
+  <button class="menu-item" onclick="cambiarSeccion('movie')">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+      <path d="M7 5v14M17 5v14M3 9h4M17 9h4M3 15h4M17 15h4"></path>
+    </svg>
+    <span>Películas</span>
+  </button>
+
+  <button class="menu-item" onclick="cambiarSeccion('serie')">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+      <path d="M8 21h8M12 17v4M10 8l5 2.5-5 2.5z"></path>
+    </svg>
+    <span>Series</span>
+  </button>
+
+</div>
+<main><div class="search-area" id="searchArea"><input id="search" type="search" placeholder="Buscar películas y series..." oninput="filtrar()" autocomplete="off"><div id="panelBusqueda" class="panel-busqueda"><div id="resultadosBusqueda"></div></div></div>
+<div class="section-head"><h2>Destacados</h2><small>Desliza para explorar</small></div><div class="hero-track" id="heroes"></div>
+<div class="section-head"><h2 id="catalogHeading">Películas</h2><small id="count">0 títulos</small></div><div id="progress"><div id="bar"></div></div><div id="status">Preparando catálogo...</div><div class="grid" id="catalogo"></div>
+
+<div id="loadSentinel" style="height:1px;width:100%;"></div>
+
+<div id="empty" class="empty hidden">No se encontraron títulos.</div></main>
+<section id="details"><div class="detail-backdrop"><button class="back-btn" onclick="cerrarDetalles()">‹</button><img id="detailImage"></div><div class="detail-content"><div class="detail-layout"><img id="detailPoster" class="detail-poster"><div class="detail-heading"><div class="detail-tag" id="detailTag"></div><h1 class="detail-title" id="detailTitle"></h1></div></div><p class="detail-desc" id="detailDesc"></p><div class="detail-actions">
+
+  <button
+    class="play-btn"
+    id="detailPlay"
+    onclick="reproducirActual()">
+    ▶ REPRODUCIR
+  </button>
+
+  <button
+    id="detailCast"
+    onclick="transmitirWebVideoCaster()"
+    style="
+      display:none;
+      background:#181f2b;
+      color:#fff;
+      border:1px solid #ed2638;
+      border-radius:10px;
+      font-weight:800;
+      font-size:12px;
+      padding:12px 15px;
+      cursor:pointer;
+    ">
+    📺 TRANSMITIR A TV
+  </button>
+
+  <button
+    class="secondary-btn"
+    onclick="cerrarDetalles()">
+    VOLVER
+  </button>
+
+  <button
+  onclick="compartirAplicacion()"
+  style="
+    width:100%;
+    min-height:46px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-top:10px;
+    padding:12px;
+    background:#18202d;
+    color:#ffffff;
+    border:1px solid #ed2638;
+    border-radius:10px;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:1px;
+    cursor:pointer;
+  "
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="#ed2638"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <circle cx="18" cy="5" r="3"></circle>
+    <circle cx="6" cy="12" r="3"></circle>
+    <circle cx="18" cy="19" r="3"></circle>
+    <path d="m8.7 10.7 6.6-4.2M8.7 13.3l6.6 4.2"></path>
+  </svg>
+  COMPARTIR APLICACIÓN
+</button>
+
+</div><div class="info-panel"><h3>Información del contenido</h3><p id="detailInfo">L!N MOVIES · Entretenimiento</p></div></div></section>
+
+
+<div id="player">
+
+  <iframe
+    id="frame"
+    src="about:blank"
+    title="Reproductor L!N MOVIES"
+    allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+    allowfullscreen
+    webkitallowfullscreen
+    mozallowfullscreen>
+  </iframe>
+
+</div>
+
+<button id="btnVolverPlayer" onclick="cerrarPlayer(event)">‹ VOLVER</button>
+<script src="https://cdn.plyr.io/3.7.8/plyr.js"></script><script>
+
+"use strict";
+
+/* =========================================
+   L!N MOVIES
+   ========================================= */
+
+/* TMDB SOLAMENTE PARA METADATOS */
+const TMDB_API_KEY = "686e8f50b2135e3c32f670ec018df888";
+const TMDB_API_URL = "https://api.themoviedb.org/3";
+const TMDB_IMAGE_URL = "https://image.tmdb.org/t/p/";
+
+const banners = [
+  1301421,
+  1137888,
+  76617,
+  74185,
+  1575337,
+  476292
+];
+
+/* CATÁLOGO EXTERNO DE GITHUB */
+const CONTENIDO_URL =
+  "https://raw.githubusercontent.com/lincarter208-beep/Pr-stamo/refs/heads/main/contenido.js";
+
+/* CATÁLOGO PRINCIPAL */
+let contenido = [];
+
+/* =========================================
+   CARGAR CATÁLOGO DESDE GITHUB
+   ========================================= */
+
+async function cargarContenidoGitHub() {
+
+  return new Promise((resolve, reject) => {
+
+    const script = document.createElement("script");
+
+    script.src = CONTENIDO_URL + "?v=" + Date.now();
+
+    script.onload = () => {
+
+      if (!Array.isArray(window.LIN_CONTENIDO)) {
+        reject(
+          new Error("El archivo de GitHub no contiene un catálogo válido.")
+        );
+        return;
+      }
+
+      contenido = window.LIN_CONTENIDO;
+
+      console.log(
+        "Catálogo GitHub cargado:",
+        contenido.length
+      );
+
+      resolve(contenido);
+    };
+
+    script.onerror = () => {
+      reject(
+        new Error("No se pudo descargar contenido.js desde GitHub.")
+      );
+    };
+
+    document.head.appendChild(script);
+
+  });
+}
+
+/* =========================================
+   VARIABLES GENERALES
+   ========================================= */
+
+let encontrados = [];
+let seccion = "movie";
+let actual = null;
+let busqueda = "";
+let reproductor = null;
+let numeroCarga = 0;
+let playerAbierto = false;
+let numeroBusqueda = 0;
+
+let listaActual = [];
+let indiceCarga = 0;
+let cargandoMas = false;
+let observadorCatalogo = null;
+
+const cacheTMDB = new Map();
+
+const $ = id => document.getElementById(id);
+
+/* =========================================
+   MEZCLAR CONTENIDO ALEATORIAMENTE
+   ========================================= */
+
+function mezclarContenido(lista) {
+
+  const copia = [...lista];
+
+  for (let i = copia.length - 1; i > 0; i--) {
+
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+
+  return copia;
+}
+
+/* =========================================
+   WORKER DEL ADMINISTRADOR
+   ========================================= */
+
+const API_BASE =
+  "https://lin-admin-api.lincarter208.workers.dev";
+
+let contenidoAdicional = [];
+
+let contenidoRotado = [];
+
+async function cargarCatalogoAdicional() {
+
+  try {
+
+    const respuesta = await fetch(
+      API_BASE + "/api/catalogo",
+      {
+        cache: "no-store"
+      }
+    );
+
+    if (!respuesta.ok) {
+      throw new Error("Error HTTP " + respuesta.status);
+    }
+
+    const datos = await respuesta.json();
+
+    contenidoAdicional = Array.isArray(datos.catalogo)
+      ? datos.catalogo
+      : [];
+
+    contenidoRotado = mezclarContenido([
+      ...contenido,
+      ...contenidoAdicional
+    ]);
+
+    console.log(
+      "Catálogo del administrador cargado:",
+      contenidoAdicional.length
+    );
+
+  } catch (error) {
+
+    console.error(
+      "Error conectando con el Worker:",
+      error
+    );
+
+    contenidoAdicional = [];
+
+    contenidoRotado = mezclarContenido([
+      ...contenido
+    ]);
+  }
+}
+
+/* =========================================
+   IMÁGENES
+   ========================================= */
+
+function imagenFallback() {
+
+  return "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450">' +
+      '<rect width="100%" height="100%" fill="#182231"></rect>' +
+      '<text x="50%" y="50%" fill="#8794a8" font-size="20" text-anchor="middle">L!N MOVIES</text>' +
+      '</svg>'
+    );
+}
+
+function imagen(url) {
+
+  return typeof url === "string" &&
+    /^https?:\/\//i.test(url)
+    ? url
+    : imagenFallback();
+}
+
+function urlValida(url) {
+
+  try {
+
+    const u = new URL(url);
+
+    return (
+      u.protocol === "https:" ||
+      u.protocol === "http:"
+    );
+
+  } catch (e) {
+
+    return false;
+  }
+}
+
+function rutaImagen(path, size = "w500") {
+
+  if (!path) return "";
+
+  return /^https?:\/\//i.test(path)
+    ? path
+    : TMDB_IMAGE_URL + size + path;
+}
+
+/* =========================================
+   CONSULTAR TMDB
+   ========================================= */
+
+async function consultarTMDB(item) {
+
+  if (!/^\d+$/.test(String(item.id))) {
+    return null;
+  }
+
+  const kind =
+    item.type === "serie"
+      ? "tv"
+      : "movie";
+
+  const key = kind + ":" + item.id;
+
+  if (cacheTMDB.has(key)) {
+    return cacheTMDB.get(key);
+  }
+
+  const request = (async () => {
+
+    const controller = new AbortController();
+
+    const timer = setTimeout(
+      () => controller.abort(),
+      12000
+    );
+
+    try {
+
+      const response = await fetch(
+        TMDB_API_URL + "/" + kind + "/" + item.id +
+        "?api_key=" + encodeURIComponent(TMDB_API_KEY) +
+        "&language=es-ES",
+        {
+          signal: controller.signal,
+          headers: {
+            Accept: "application/json"
+          }
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error(
+          "TMDB HTTP " + response.status
+        );
+      }
+
+      const data = await response.json();
+
+      if (data.success === false) {
+        throw new Error(
+          data.status_message || "ID no encontrado"
+        );
+      }
+
+      return data;
+
+    } finally {
+
+      clearTimeout(timer);
+    }
+
+  })();
+
+  cacheTMDB.set(key, request);
+
+  try {
+
+    return await request;
+
+  } catch (e) {
+
+    cacheTMDB.delete(key);
+
+    throw e;
+  }
+}
+
+/* =========================================
+   COMBINAR METADATOS
+   ========================================= */
+
+function combinar(data, item) {
+
+  if (!data) {
+    return { ...item };
+  }
+
+  const date =
+    data.release_date ||
+    data.first_air_date ||
+    "";
+
+  return {
+
+    ...item,
+
+    title:
+      (
+        item.type === "serie"
+          ? data.name || data.original_name
+          : data.title || data.original_title
+      ) ||
+      item.title ||
+      "Contenido " + item.id,
+
+    poster:
+      rutaImagen(data.poster_path) ||
+      item.poster ||
+      "",
+
+    backdrop:
+      rutaImagen(data.backdrop_path, "w1280") ||
+      item.backdrop ||
+      item.poster ||
+      "",
+
+    overview:
+      data.overview ||
+      item.overview ||
+      "",
+
+    release_date:
+      date ||
+      item.release_date ||
+      "",
+
+    year:
+      date.slice(0, 4) ||
+      item.year ||
+      "",
+
+    rating:
+      typeof data.vote_average === "number"
+        ? data.vote_average
+        : 0
+  };
+}
+
+/* =========================================
+   PREPARAR CONTENIDO
+   ========================================= */
+
+async function obtenerContenido(item) {
+
+  if (item.modo === "serie_manual") {
+    return {
+      ...item,
+      type: "serie"
+    };
+  }
+
+  const modo =
+    item.modo ||
+    (
+      item.type === "serie"
+        ? "serie"
+        : "iframe_manual"
+    );
+
+  try {
+
+    const data = await consultarTMDB(item);
+
+    return {
+      ...combinar(data, item),
+      modo
+    };
+
+  } catch (e) {
+
+    console.warn(
+      "TMDB ID " + item.id,
+      e
+    );
+
+    return {
+
+      ...item,
+
+      modo,
+
+      title:
+        item.title ||
+        (
+          item.type === "serie"
+            ? "Serie "
+            : "Película "
+        ) + item.id,
+
+      poster: item.poster || "",
+
+      backdrop:
+        item.backdrop ||
+        item.poster ||
+        "",
+
+      overview: item.overview || ""
+    };
+  }
+}
+
+/* =========================================
+   CARGAR BANNERS
+   ========================================= */
+
+async function cargarBanners() {
+
+  $("heroes").innerHTML = "";
+
+  const candidatos = [];
+
+  const mostrados = new Set();
+
+  /* BANNERS ORIGINALES */
+
+  for (const id of banners) {
+
+    const base = contenido.find(
+      x => String(x.id) === String(id)
+    );
+
+    if (!base) continue;
+
+    const clave = base.type + ":" + base.id;
+
+    if (mostrados.has(clave)) continue;
+
+    mostrados.add(clave);
+
+    candidatos.push(base);
+  }
+
+  /* DESTACADOS DEL ADMINISTRADOR */
+
+  const destacados = (
+    contenidoAdicional || []
+  ).filter(
+    x => x.destacado === true
+  );
+
+  for (const base of destacados) {
+
+    const clave =
+      base.id && Number(base.id) !== 0
+        ? base.type + ":" + base.id
+        : "admin:" + (base.adminId || base.title);
+
+    if (mostrados.has(clave)) continue;
+
+    mostrados.add(clave);
+
+    candidatos.push(base);
+  }
+
+  /* MEZCLAR */
+
+  const bannersMezclados =
+    mezclarContenido(candidatos);
+
+  /* PREPARAR */
+
+  const preparados = await Promise.all(
+    bannersMezclados.map(obtenerContenido)
+  );
+
+  preparados.forEach(item => {
+    crearBanner(item);
+  });
+}
+
+/* =========================================
+   ACTUALIZAR CATÁLOGO
+   ========================================= */
+
+async function actualizar() {
+
+  const token = ++numeroCarga;
+
+  encontrados = [];
+
+  indiceCarga = 0;
+
+  cargandoMas = false;
+
+  if (observadorCatalogo) {
+    observadorCatalogo.disconnect();
+  }
+
+  $("catalogo").innerHTML = "";
+
+  $("bar").style.width = "0%";
+
+  $("count").textContent = "0 títulos";
+
+  $("status").textContent =
+    "Preparando catálogo...";
+
+  $("empty").classList.add("hidden");
+
+  listaActual = contenidoRotado.filter(x =>
+
+    seccion === "movie"
+      ? x.type === "movie"
+      : x.type === "serie"
+
+  );
+
+  $("catalogHeading").textContent =
+    seccion === "movie"
+      ? "Películas"
+      : "Series";
+
+  if (!listaActual.length) {
+
+    $("status").textContent =
+      "No hay contenido disponible.";
+
+    $("empty").classList.remove("hidden");
+
+    return;
+  }
+
+  observadorCatalogo = new IntersectionObserver(
+    entries => {
+
+      if (
+        entries.some(entry => entry.isIntersecting)
+      ) {
+
+        cargarMas(token);
+      }
+
+    },
+    {
+      root: null,
+      rootMargin: "500px",
+      threshold: 0
+    }
+  );
+
+  observadorCatalogo.observe(
+    $("loadSentinel")
+  );
+
+  await cargarMas(token);
+}
+
+/* =========================================
+   CARGAR 9 ELEMENTOS POR TANDA
+   ========================================= */
+
+async function cargarMas(token = numeroCarga) {
+
+  if (
+    cargandoMas ||
+    token !== numeroCarga
+  ) {
+    return;
+  }
+
+  if (indiceCarga >= listaActual.length) {
+
+    $("status").textContent =
+      "Catálogo completo.";
+
+    $("bar").style.width = "100%";
+
+    return;
+  }
+
+  cargandoMas = true;
+
+  const lote = listaActual.slice(
+    indiceCarga,
+    indiceCarga + 9
+  );
+
+  indiceCarga += lote.length;
+
+  $("status").textContent =
+    "Cargando " + lote.length + " títulos...";
+
+  try {
+
+    const resultados = await Promise.all(
+      lote.map(item => obtenerContenido(item))
+    );
+
+    if (token !== numeroCarga) {
+      return;
+    }
+
+    encontrados.push(...resultados);
+
+    resultados.forEach(item => {
+
+      if (
+        !busqueda ||
+        (item.title || "")
+          .toLowerCase()
+          .includes(busqueda)
+      ) {
+
+        agregarTarjeta(item);
+      }
+    });
+
+    $("count").textContent =
+      encontrados.length +
+      " de " +
+      listaActual.length +
+      " títulos";
+
+    $("bar").style.width =
+      (
+        encontrados.length /
+        listaActual.length *
+        100
+      ) + "%";
+
+    $("empty").classList.toggle(
+      "hidden",
+      $("catalogo").children.length !== 0
+    );
+
+    if (indiceCarga >= listaActual.length) {
+
+      $("status").textContent =
+        encontrados.length +
+        " títulos cargados. Catálogo completo.";
+
+    } else {
+
+      $("status").textContent =
+        "Mostrando " +
+        encontrados.length +
+        " de " +
+        listaActual.length +
+        " · Deslizá para cargar más.";
+    }
+
+  } catch (error) {
+
+    console.error(
+      "Error cargando catálogo:",
+      error
+    );
+
+    if (token === numeroCarga) {
+
+      $("status").textContent =
+        "Error al cargar. Deslizá para intentar continuar.";
+
+      indiceCarga = Math.max(
+        0,
+        indiceCarga - lote.length
+      );
+    }
+
+  } finally {
+
+    if (token === numeroCarga) {
+
+      cargandoMas = false;
+
+      if (
+        observadorCatalogo &&
+        indiceCarga < listaActual.length
+      ) {
+
+        observadorCatalogo.unobserve(
+          $("loadSentinel")
+        );
+
+        observadorCatalogo.observe(
+          $("loadSentinel")
+        );
+      }
+    }
+  }
+}
+
+/* =========================================
+   CREAR TARJETAS
+   ========================================= */
+
+function agregarTarjeta(item) {
+
+  const card = document.createElement("div");
+
+  card.className = "card";
+
+  const img = document.createElement("img");
+
+  img.className = "poster";
+
+  img.loading = "lazy";
+
+  img.decoding = "async";
+
+  img.src = imagen(item.poster);
+
+  img.onerror = () => {
+    img.src = imagenFallback();
+  };
+
+  const title = document.createElement("div");
+
+  title.className = "card-title";
+
+  title.textContent = item.title;
+
+  const type = document.createElement("div");
+
+  type.className = "card-type";
+
+  type.textContent =
+    item.type === "movie"
+      ? "PELÍCULA"
+      : "SERIE";
+
+  card.append(img, title, type);
+
+  card.onclick = () => {
+    abrirDetalles(item);
+  };
+
+  $("catalogo").append(card);
+}
+
+/* =========================================
+   VOLVER A DIBUJAR
+   ========================================= */
+
+function renderizar() {
+
+  const list = encontrados.filter(x =>
+    (x.title || "")
+      .toLowerCase()
+      .includes(busqueda)
+  );
+
+  $("catalogo").innerHTML = "";
+
+  list.forEach(agregarTarjeta);
+
+  $("count").textContent =
+    busqueda
+      ? list.length + " resultados visibles"
+      : encontrados.length +
+        " de " +
+        listaActual.length +
+        " títulos";
+
+  $("empty").classList.toggle(
+    "hidden",
+    list.length !== 0
+  );
+}
+
+/* =========================================
+   CREAR BANNERS
+   ========================================= */
+
+function crearBanner(item) {
+
+  const b = document.createElement("div");
+
+  b.className = "hero-card";
+
+  const img = document.createElement("img");
+
+  img.src = imagen(
+    item.backdrop || item.poster
+  );
+
+  img.onerror = () => {
+    img.src = imagenFallback();
+  };
+
+  const info = document.createElement("div");
+
+  info.className = "hero-info";
+
+  const tag = document.createElement("small");
+
+  tag.textContent =
+    "L!N ORIGINAL · " +
+    (
+      item.type === "movie"
+        ? "PELÍCULA"
+        : "SERIE"
+    );
+
+  const title = document.createElement("h2");
+
+  title.textContent = item.title;
+
+  const btn = document.createElement("button");
+
+  btn.className = "play-btn";
+
+  btn.textContent = "▶ VER AHORA";
+
+  btn.onclick = e => {
+
+    e.stopPropagation();
+
+    abrirDetalles(item);
+  };
+
+  info.append(tag, title, btn);
+
+  b.append(img, info);
+
+  if (
+    typeof item.rating === "number" &&
+    item.rating > 0
+  ) {
+
+    const rating = document.createElement("div");
+
+    rating.className = "hero-rating";
+
+    rating.textContent =
+      "⭐ " + item.rating.toFixed(1);
+
+    b.append(rating);
+  }
+
+  b.onclick = () => {
+    abrirDetalles(item);
+  };
+
+  $("heroes").append(b);
+}
+
+/* =========================================
+   MENÚ Y BÚSQUEDA
+   ========================================= */
+
+function cambiarSeccion(t) {
+
+  seccion = t;
+
+  busqueda = "";
+
+  $("search").value = "";
+
+  cerrarBusqueda();
+
+  $("menu").classList.add("hidden");
+
+  actualizar();
+}
+
+function toggleSearch() {
+
+  $("searchArea").classList.toggle("show");
+
+  if ($("searchArea").classList.contains("show")) {
+
+    $("search").focus();
+
+  } else {
+
+    cerrarBusqueda();
+  }
+}
+
+function toggleMenu() {
+
+  $("menu").classList.toggle("hidden");
+}
+
+function cerrarBusqueda() {
+
+  $("panelBusqueda").classList.remove("activo");
+
+  $("resultadosBusqueda").innerHTML = "";
+}
+
+/* =========================================
+   RESULTADOS DE BÚSQUEDA
+   ========================================= */
+
+function crearResultado(item) {
+
+  const row = document.createElement("div");
+
+  row.className = "resultado-busqueda";
+
+  const img = document.createElement("img");
+
+  img.src = imagen(item.poster);
+
+  img.onerror = () => {
+    img.src = imagenFallback();
+  };
+
+  const info = document.createElement("div");
+
+  info.className = "resultado-info";
+
+  const name = document.createElement("strong");
+
+  name.textContent = item.title;
+
+  const type = document.createElement("small");
+
+  type.textContent =
+    item.type === "movie"
+      ? "PELÍCULA"
+      : "SERIE";
+
+  info.append(name, type);
+
+  row.append(img, info);
+
+  row.onclick = () => {
+
+    cerrarBusqueda();
+
+    $("searchArea").classList.remove("show");
+
+    abrirDetalles(item);
+  };
+
+  return row;
+}
+
+async function buscarEnCatalogo() {
+
+  const q = $("search").value
+    .toLowerCase()
+    .trim();
+
+  const panel = $("panelBusqueda");
+
+  const out = $("resultadosBusqueda");
+
+  const seq = ++numeroBusqueda;
+
+  out.innerHTML = "";
+
+  if (!q) {
+
+    cerrarBusqueda();
+
+    return;
+  }
+
+  panel.classList.add("activo");
+
+  const matches = contenidoRotado.filter(x =>
+    (x.title || "")
+      .toLowerCase()
+      .includes(q)
+  );
+
+  if (!matches.length) {
+
+    out.innerHTML =
+      '<div class="sin-resultados">No se encontraron películas ni series.</div>';
+
+    return;
+  }
+
+  out.innerHTML =
+    '<div class="sin-resultados">Buscando...</div>';
+
+  const ready = await Promise.all(
+    matches.map(obtenerContenido)
+  );
+
+  if (seq !== numeroBusqueda) {
+    return;
+  }
+
+  out.innerHTML = "";
+
+  ready
+    .filter(x =>
+      (x.title || "")
+        .toLowerCase()
+        .includes(q)
+    )
+    .forEach(x => {
+      out.append(crearResultado(x));
+    });
+}
+
+function filtrar() {
+
+  busqueda = $("search").value
+    .toLowerCase()
+    .trim();
+
+  renderizar();
+
+  buscarEnCatalogo();
+}
+
+/* =========================================
+   DETALLES
+   ========================================= */
+
+function abrirDetalles(item) {
+
+  actual = item;
+
+  $("details").style.display = "block";
+
+  $("detailTitle").textContent =
+    item.title || "Sin título";
+
+  $("detailTag").textContent =
+    item.type === "movie"
+      ? "PELÍCULA"
+      : "SERIE";
+
+  $("detailImage").src = imagen(
+    item.backdrop || item.poster
+  );
+
+  $("detailPoster").src = imagen(
+    item.poster || item.backdrop
+  );
+
+  $("detailDesc").textContent =
+    item.overview ||
+    "Disfruta de este contenido en L!N MOVIES.";
+
+  $("detailInfo").textContent =
+    (
+      item.type === "movie"
+        ? "Película"
+        : "Serie"
+    ) +
+    (
+      item.year
+        ? " · " + item.year
+        : ""
+    ) +
+    " · Información de TMDB";
+
+  $("detailPlay").textContent =
+    item.type === "serie"
+      ? "▶ VER SERIE"
+      : "▶ REPRODUCIR";
+
+  $("detailCast").style.display =
+    item.type === "movie"
+      ? "inline-flex"
+      : "none";
+
+  $("details").scrollTop = 0;
+}
+
+function cerrarDetalles() {
+
+  if (playerAbierto) {
+    return;
+  }
+
+  $("details").style.display = "none";
+
+  actual = null;
+}
+
+/* =========================================
+   ABRIR REPRODUCTOR
+   ========================================= */
+
+function abrirPlayer() {
+
+  playerAbierto = true;
+
+  $("details").style.display = "none";
+
+  $("player").style.display = "flex";
+
+  $("btnVolverPlayer").classList.add("visible");
+}
+
+/* =========================================
+   OBTENER URL DE PELÍCULA
+   ========================================= */
+
+async function obtenerUrlReproduccion(item) {
+
+  if (!item || item.type !== "movie") {
+
+    throw new Error(
+      "No hay una película seleccionada."
+    );
+  }
+
+  /* MP4 REGISTRADOS EN EL WORKER */
+
+  if (
+    item.modo === "mp4_manual" &&
+    item.videoId
+  ) {
+
+    const respuesta = await fetch(
+      API_BASE +
+      "/api/play/" +
+      encodeURIComponent(item.videoId),
+      {
+        cache: "no-store"
+      }
+    );
+
+    if (!respuesta.ok) {
+
+      throw new Error(
+        "El Worker no pudo preparar el video. Error " +
+        respuesta.status
+      );
+    }
+
+    const datos = await respuesta.json();
+
+    if (!datos.ok || !datos.url) {
+
+      throw new Error(
+        "El Worker no devolvió una URL temporal."
+      );
+    }
+
+    return datos.url;
+  }
+
+  /* MP4 O IFRAME CON URL DIRECTA */
+
+  return item.url || "";
+}
+
+/* =========================================
+   REPRODUCIR PELÍCULAS Y SERIES
+   ========================================= */
+
+async function reproducirActual() {
+
+  if (!actual) {
+
+    alert("No hay contenido seleccionado.");
+
+    return;
+  }
+
+  /* =====================================
+     SERIES
+     ===================================== */
+
+  if (actual.type === "serie") {
+
+    /* SERIES MP4 */
+
+    if (
+      [
+        "serie_mp4",
+        "serie_manual_mp4"
+      ].includes(actual.modo)
+    ) {
+
+      const temporadas = actual.temporadas;
+
+      if (
+        !Array.isArray(temporadas) ||
+        !temporadas.length
+      ) {
+
+        alert(
+          "Esta serie todavía no tiene temporadas guardadas."
+        );
+
+        return;
+      }
+
+      const hayCapitulos = temporadas.some(t =>
+        Array.isArray(t.capitulos) &&
+        t.capitulos.some(c =>
+          typeof c === "string"
+            ? c.trim()
+            : !!(c.url || c.enlace)
+        )
+      );
+
+      if (!hayCapitulos) {
+
+        alert(
+          "Esta serie todavía no tiene capítulos configurados."
+        );
+
+        return;
+      }
+
+      try {
+
+        localStorage.setItem(
+          "LIN_SERIE_ACTUAL",
+          JSON.stringify({
+            title:
+              actual.title ||
+              actual.nombre ||
+              "Serie",
+            temporadas: temporadas
+          })
+        );
+
+      } catch (error) {
+
+        alert(
+          "No se pudieron preparar los datos de la serie."
+        );
+
+        console.error(error);
+
+        return;
+      }
+
+      abrirPlayer();
+
+      const PLAYER_SERIES =
+        "https://lincarter208-beep.github.io/Reproductor/series-player.html";
+
+      $("frame").src = PLAYER_SERIES;
+
+      return;
+    }
+
+    /* SERIES APPCREATOR24 */
+
+    const cmd = actual.command || "";
+
+    if (!/^go:s\d+$/i.test(cmd)) {
+
+      alert(
+        "Agrega el comando de AppCreator24, por ejemplo go:s1."
+      );
+
+      return;
+    }
+
+    location.href = cmd;
+
+    return;
+  }
+
+  /* =====================================
+     PELÍCULAS
+     ===================================== */
+
+  try {
+
+    const url = await obtenerUrlReproduccion(actual);
+
+    if (!urlValida(url)) {
+
+      alert(
+        "No se encontró un enlace válido para reproducir."
+      );
+
+      return;
+    }
+
+    abrirPlayer();
+
+    $("frame").classList.remove("hidden");
+
+    /* MP4 */
+
+    if (actual.modo === "mp4_manual") {
+
+      const PLAYER_URL =
+        "https://lincarter208-beep.github.io/Reproductor/player-lin-movies.html";
+
+      $("frame").src =
+        PLAYER_URL +
+        "?src=" +
+        encodeURIComponent(url);
+
+      return;
+    }
+
+    /* IFRAME */
+
+    $("frame").src = url;
+
+  } catch (error) {
+
+    console.error(
+      "Error al reproducir:",
+      error
+    );
+
+    alert(
+      "No se pudo preparar el video: " +
+      error.message
+    );
+  }
+}
+
+/* =========================================
+   CERRAR REPRODUCTOR
+   ========================================= */
+
+function cerrarPlayer(event) {
+
+  if (event) {
+
+    event.preventDefault();
+
+    event.stopPropagation();
+  }
+
+  if (!playerAbierto) {
+    return;
+  }
+
+  playerAbierto = false;
+
+  $("player").style.display = "none";
+
+  $("btnVolverPlayer").classList.remove("visible");
+
+  $("frame").src = "about:blank";
+
+  $("frame").classList.add("hidden");
+
+  $("details").style.display =
+    actual ? "block" : "none";
+}
+
+$("btnVolverPlayer").addEventListener(
+  "click",
+  cerrarPlayer
+);
+
+document.addEventListener("keydown", e => {
+
+  if (
+    e.key === "Escape" &&
+    playerAbierto
+  ) {
+
+    cerrarPlayer(e);
+  }
+});
+
+/* =========================================
+   INICIAR APLICACIÓN
+   ========================================= */
+
+window.addEventListener("load", async () => {
+
+  try {
+
+    $("status").textContent =
+      "Conectando con GitHub...";
+
+    /* PRIMERO GITHUB */
+
+    await cargarContenidoGitHub();
+
+    /* DESPUÉS WORKER */
+
+    await cargarCatalogoAdicional();
+
+    /* FINALMENTE BANNERS Y CATÁLOGO */
+
+    await Promise.all([
+      cargarBanners(),
+      actualizar()
+    ]);
+
+    console.log(
+      "L!N MOVIES iniciado correctamente."
+    );
+
+  } catch (error) {
+
+    console.error(
+      "ERROR AL INICIAR L!N MOVIES:",
+      error
+    );
+
+    $("status").textContent =
+      "Error cargando el catálogo. Revisá la conexión.";
+  }
+});
+
+/* =========================================
+   BOTÓN ACTUALIZAR CONTENIDO
+   ========================================= */
+
+async function actualizarContenidoCompleto() {
+
+  const btn = $("btnActualizarContenido");
+
+  btn.disabled = true;
+
+  btn.textContent = "ACTUALIZANDO...";
+
+  try {
+
+    /* ACTUALIZAR GITHUB */
+
+    await cargarContenidoGitHub();
+
+    /* ACTUALIZAR WORKER */
+
+    await cargarCatalogoAdicional();
+
+    /* ACTUALIZAR BANNERS Y CATÁLOGO */
+
+    await Promise.all([
+      cargarBanners(),
+      actualizar()
+    ]);
+
+    btn.textContent =
+      "✓ CONTENIDO ACTUALIZADO";
+
+  } catch (error) {
+
+    console.error(
+      "Error actualizando contenido:",
+      error
+    );
+
+    btn.textContent =
+      "ERROR AL ACTUALIZAR";
+  }
+
+  setTimeout(() => {
+
+    btn.disabled = false;
+
+    btn.textContent =
+      "↻ ACTUALIZAR CONTENIDO";
+
+  }, 2500);
+}
+
+$("btnActualizarContenido").addEventListener(
+  "click",
+  actualizarContenidoCompleto
+);
+
+/* =========================================
+   TRANSMITIR A WEB VIDEO CASTER
+   ========================================= */
+
+async function transmitirWebVideoCaster() {
+
+  if (
+    !actual ||
+    actual.type !== "movie"
+  ) {
+
+    alert(
+      "No hay una película seleccionada."
+    );
+
+    return;
+  }
+
+  try {
+
+    const url = await obtenerUrlReproduccion(actual);
+
+    if (!urlValida(url)) {
+
+      alert(
+        "No se encontró un enlace válido para transmitir."
+      );
+
+      return;
+    }
+
+    const titulo =
+      actual.title || "L!N MOVIES";
+
+    let destino =
+      "wvc-x-callback://open?title=" +
+      encodeURIComponent(titulo) +
+      "&url=" +
+      encodeURIComponent(url);
+
+    if (actual.modo === "mp4_manual") {
+
+      destino += "&mime_type=video%2Fmp4";
+    }
+
+    window.location.href = destino;
+
+  } catch (error) {
+
+    console.error(
+      "Error al transmitir:",
+      error
+    );
+
+    alert(
+      "No se pudo preparar la transmisión: " +
+      error.message
+    );
+  }
+}
+
+/* =========================================
+   COMPARTIR APLICACIÓN
+   ========================================= */
+
+const ENLACE_COMPARTIR_APP =
+  "http://action_share";
+
+function compartirAplicacion() {
+
+  window.open(
+    ENLACE_COMPARTIR_APP,
+    "_blank"
+  );
+}
+
+</script></body></html>
