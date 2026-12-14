@@ -1,6 +1,6 @@
 window.LIN_EPISODIOS = window.LIN_EPISODIOS || [];
 window.LIN_EPISODIOS.push({
-  "id": 553839,
+  "id": 69346,
   "temporadas": [
     {
       "numero": 1,
