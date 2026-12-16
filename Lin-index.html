@@ -206,12 +206,28 @@ main{width:100%;max-width:1150px;margin:auto;padding:82px 14px 35px}
   .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .hero-card{flex-basis:55%;height:300px}
 }
+  #loginGate{
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  background:#080a10;
+}
+
+#loginFrame{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+               }
 </style>
 </head>
 
 <body>
 
 <header>
+  <section id="loginGate">
+  <iframe id="loginFrame" src="https://lincarter208-beep.github.io/Reproductor/login.html"></iframe>
+  </section>
   <div class="logo">L!N <span>PELÍCULAS</span></div>
   <div class="header-actions">
     <button class="icon-btn" onclick="toggleSearch()" aria-label="Buscar">⌕</button>
@@ -328,7 +344,9 @@ const API_BASE =
 
 const PLAYER_URL =
 "https://lincarter208-beep.github.io/Reproductor/player-lin-movies.html";
-
+  
+const LOGIN_URL = "https://lincarter208-beep.github.io/Reproductor/login.html";
+  
 const BANNERS = [1301421,1137888,76617,74185,1575337,476292];
 
 
