@@ -1541,7 +1541,50 @@ $("btnActualizarContenido").addEventListener("click",()=>{
 
 
 /* ARRANQUE */
-window.addEventListener("load",iniciarAplicacion);
+
+let aplicacionIniciada = false;
+
+window.addEventListener("message", async function(event) {
+  if (event.origin !== location.origin) return;
+
+  const loginFrame = document.getElementById("loginFrame");
+
+  if (!loginFrame || event.source !== loginFrame.contentWindow) return;
+
+  if (!event.data || event.data.type !== "lin-enter-app") return;
+
+  const token = event.data.token;
+
+  if (!token) return;
+
+  try {
+    const respuesta = await fetch(
+      "https://lin-usuarios-api.lincarter208.workers.dev/api/me",
+      {
+        headers: {
+          "Authorization": "Bearer " + token
+        }
+      }
+    );
+
+    if (!respuesta.ok) {
+      alert("Tu sesión no es válida. Inicia sesión nuevamente.");
+      return;
+    }
+
+    localStorage.setItem("lin_movies_user_token", token);
+
+    document.getElementById("loginGate").style.display = "none";
+
+    if (!aplicacionIniciada) {
+      aplicacionIniciada = true;
+      iniciarAplicacion();
+    }
+
+  } catch (error) {
+    alert("No se pudo conectar con el servidor. Intenta nuevamente.");
+  }
+});
 </script>
 
 </body>
