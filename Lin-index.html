@@ -1768,7 +1768,15 @@ async function actualizarContenidoCompleto(){
     combinarCatalogos();
 await cargarBanners();
 await actualizar();
+await cargarBanners();
+await actualizar();
+
+// CARGAR TOP 10 SEMANAL
 await cargarTopSemanal();
+
+if(!catalogoCompleto.length){
+  $("status").textContent = "No se pudo conectar con los catálogos.";
+  }
 
     boton.textContent = "✓ ACTUALIZADO";
 
