@@ -1092,6 +1092,124 @@ function crearBanner(item){
   $("heroes").append(banner);
 }
 
+/* =====================================================
+   TOP 10 SEMANAL
+===================================================== */
+
+async function cargarTopSemanal(){
+  const contenedor = $("topWeekly");
+  if(!contenedor) return;
+
+  const clave = "lin_movies_top10_semanal_v1";
+  const intervalo = 7 * 24 * 60 * 60 * 1000;
+
+  // Solo películas con ID válido
+  const mapa = new Map();
+
+  catalogoCompleto.forEach(item=>{
+    if(
+      item &&
+      item.type === "movie" &&
+      item.id != null &&
+      String(item.id) !== "0"
+    ){
+      mapa.set(String(item.id),item);
+    }
+  });
+
+  const peliculas = [...mapa.values()];
+
+  if(!peliculas.length){
+    contenedor.innerHTML = "";
+    return;
+  }
+
+  let guardado = null;
+
+  try{
+    guardado = JSON.parse(localStorage.getItem(clave));
+  }catch(e){}
+
+  let seleccion = [];
+
+  // Mantener la selección durante 7 días
+  if(
+    guardado &&
+    Array.isArray(guardado.ids) &&
+    guardado.ids.length &&
+    Number.isFinite(guardado.fecha) &&
+    Date.now() - guardado.fecha < intervalo
+  ){
+    seleccion = guardado.ids
+      .map(id=>mapa.get(String(id)))
+      .filter(Boolean);
+  }
+
+  // Crear una selección nueva si venció o ya no hay títulos válidos
+  if(!seleccion.length){
+    const mezcladas = mezclarContenido(peliculas);
+
+    seleccion = mezcladas.slice(0,10);
+
+    try{
+      localStorage.setItem(clave,JSON.stringify({
+        fecha:Date.now(),
+        ids:seleccion.map(item=>item.id)
+      }));
+    }catch(e){}
+  }
+
+  contenedor.innerHTML = "";
+
+  // Obtener pósteres y metadatos sin cambiar el orden aleatorio
+  const preparados = await Promise.all(
+    seleccion.map(async item=>{
+      try{
+        const ficha = await obtenerContenido(item);
+
+        return ficha || item;
+      }catch(error){
+        console.warn("Error preparando TOP:",item.title,error);
+        return item;
+      }
+    })
+  );
+
+  preparados.forEach((item,index)=>{
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "top-weekly-card";
+
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.alt = item.title || "Película";
+
+    const poster = rutaImagen(item.poster);
+
+    img.src = poster ? imagen(poster) : imagenFallback();
+
+    img.onerror = ()=>{
+      img.onerror = null;
+      img.src = imagenFallback();
+    };
+
+    const numero = document.createElement("div");
+    numero.className = "top-weekly-number";
+    numero.textContent = index + 1;
+
+    const titulo = document.createElement("div");
+    titulo.className = "top-weekly-title";
+    titulo.textContent = item.title || "Película";
+
+    tarjeta.append(img,numero,titulo);
+
+    tarjeta.onclick = ()=>{
+      abrirDetalles(item);
+    };
+
+    contenedor.append(tarjeta);
+  });
+}
 
 /* =====================================================
    MENÚ Y BÚSQUEDA
