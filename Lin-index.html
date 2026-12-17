@@ -1103,7 +1103,6 @@ async function cargarTopSemanal(){
   const clave = "lin_movies_top10_semanal_v1";
   const intervalo = 7 * 24 * 60 * 60 * 1000;
 
-  // Solo películas con ID válido
   const mapa = new Map();
 
   catalogoCompleto.forEach(item=>{
@@ -1119,8 +1118,11 @@ async function cargarTopSemanal(){
 
   const peliculas = [...mapa.values()];
 
+  console.log("TOP 10: películas encontradas:",peliculas.length);
+
   if(!peliculas.length){
     contenedor.innerHTML = "";
+    console.warn("TOP 10: no hay películas disponibles.");
     return;
   }
 
@@ -1132,11 +1134,9 @@ async function cargarTopSemanal(){
 
   let seleccion = [];
 
-  // Mantener la selección durante 7 días
   if(
     guardado &&
     Array.isArray(guardado.ids) &&
-    guardado.ids.length &&
     Number.isFinite(guardado.fecha) &&
     Date.now() - guardado.fecha < intervalo
   ){
@@ -1145,11 +1145,10 @@ async function cargarTopSemanal(){
       .filter(Boolean);
   }
 
-  // Crear una selección nueva si venció o ya no hay títulos válidos
-  if(!seleccion.length){
-    const mezcladas = mezclarContenido(peliculas);
+  const cantidad = Math.min(10,peliculas.length);
 
-    seleccion = mezcladas.slice(0,10);
+  if(seleccion.length !== cantidad){
+    seleccion = mezclarContenido(peliculas).slice(0,10);
 
     try{
       localStorage.setItem(clave,JSON.stringify({
@@ -1161,32 +1160,19 @@ async function cargarTopSemanal(){
 
   contenedor.innerHTML = "";
 
-  // Obtener pósteres y metadatos sin cambiar el orden aleatorio
-  const preparados = await Promise.all(
-    seleccion.map(async item=>{
-      try{
-        const ficha = await obtenerContenido(item);
+  // Primero mostrar las tarjetas inmediatamente.
+  const tarjetas = seleccion.map((original,index)=>{
+    let ficha = {...original};
 
-        return ficha || item;
-      }catch(error){
-        console.warn("Error preparando TOP:",item.title,error);
-        return item;
-      }
-    })
-  );
-
-  preparados.forEach((item,index)=>{
     const tarjeta = document.createElement("div");
     tarjeta.className = "top-weekly-card";
 
     const img = document.createElement("img");
     img.loading = "lazy";
-    img.decoding = "async";
-    img.alt = item.title || "Película";
-
-    const poster = rutaImagen(item.poster);
-
-    img.src = poster ? imagen(poster) : imagenFallback();
+    img.alt = ficha.title || "Película";
+    img.src = ficha.poster
+      ? imagen(rutaImagen(ficha.poster))
+      : imagenFallback();
 
     img.onerror = ()=>{
       img.onerror = null;
@@ -1199,16 +1185,42 @@ async function cargarTopSemanal(){
 
     const titulo = document.createElement("div");
     titulo.className = "top-weekly-title";
-    titulo.textContent = item.title || "Película";
+    titulo.textContent = ficha.title || "Película";
 
     tarjeta.append(img,numero,titulo);
 
     tarjeta.onclick = ()=>{
-      abrirDetalles(item);
+      abrirDetalles(ficha);
     };
 
     contenedor.append(tarjeta);
+
+    return {original,tarjeta,img,titulo,setFicha:nueva=>{
+      ficha = nueva;
+    }};
   });
+
+  console.log("TOP 10: tarjetas creadas:",tarjetas.length);
+
+  // Después completar imágenes y fichas con TMDB.
+  await Promise.all(tarjetas.map(async tarjeta=>{
+    try{
+      const datos = await obtenerContenido(tarjeta.original);
+
+      if(!datos) return;
+
+      tarjeta.setFicha(datos);
+
+      if(datos.poster){
+        tarjeta.img.src = imagen(rutaImagen(datos.poster));
+      }
+
+      tarjeta.titulo.textContent = datos.title || tarjeta.original.title;
+
+    }catch(error){
+      console.warn("TOP 10: error de imagen:",error);
+    }
+  }));
 }
 
 /* =====================================================
