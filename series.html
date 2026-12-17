@@ -150,7 +150,22 @@ main{max-width:1150px;margin:auto;padding:78px 13px 35px}
 
 <header>
  <div class="logo">L!N <span>SERIES</span></div>
- <button class="back-app" onclick="volverAplicacion()">‹ VOLVER A L!N MOVIES</button>
+ 
+<button class="btn-volver-principal" onclick="volverPrincipal()">
+  ← Volver a L!N MOVIES
+</button>
+
+<script>
+function volverPrincipal() {
+  if (document.referrer.includes('/Pr-stamo/Lin-index.html')) {
+    history.back();
+  } else {
+    window.location.href =
+      'https://lincarter208-beep.github.io/Pr-stamo/Lin-index.html';
+  }
+}
+</script>
+
 </header>
 
 <main>
