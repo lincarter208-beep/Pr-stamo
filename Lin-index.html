@@ -365,7 +365,40 @@ html, body {
   border: 0;
   background: #080a10;
 }
+#ventanaSeries {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  background: #080a10;
+  z-index: 20000;
+}
 
+#ventanaSeries.activa {
+  display: block;
+}
+
+#frameSeries {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+#btnVolverSeries {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 20002;
+  padding: 11px 16px;
+  background: #ed2638;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  font-weight: bold;
+  }
 </style>
 </head>
 
@@ -1905,6 +1938,20 @@ function abrirVentanaPedidos(){
 
 function cerrarVentanaPedidos(){
   document.getElementById("ventanaPedidos").classList.remove("activa");
+}
+  function abrirVentanaSeries() {
+  document.getElementById("menu").classList.add("hidden");
+
+  document.getElementById("frameSeries").src =
+    "https://lincarter208-beep.github.io/Pr-stamo/series.html";
+
+  document.getElementById("ventanaSeries").classList.add("activa");
+}
+
+function cerrarVentanaSeries() {
+  document.getElementById("ventanaSeries").classList.remove("activa");
+
+  document.getElementById("frameSeries").src = "about:blank";
 }
 </script>
 
