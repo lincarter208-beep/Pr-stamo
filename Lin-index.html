@@ -1594,7 +1594,6 @@ $("btnActualizarContenido").addEventListener("click",()=>{
 
 
 /* ARRANQUE */
-
 let aplicacionIniciada = false;
 
 window.addEventListener("message", async function(event) {
@@ -1605,6 +1604,12 @@ window.addEventListener("message", async function(event) {
   if (!loginFrame || event.source !== loginFrame.contentWindow) return;
 
   if (!event.data || event.data.type !== "lin-enter-app") return;
+
+  // Si ya está iniciada, no volver a iniciar la aplicación.
+  if (aplicacionIniciada) {
+    document.getElementById("loginGate").style.display = "none";
+    return;
+  }
 
   const token = event.data.token;
 
@@ -1629,10 +1634,8 @@ window.addEventListener("message", async function(event) {
 
     document.getElementById("loginGate").style.display = "none";
 
-    if (!aplicacionIniciada) {
-      aplicacionIniciada = true;
-      iniciarAplicacion();
-    }
+    aplicacionIniciada = true;
+    iniciarAplicacion();
 
   } catch (error) {
     alert("No se pudo conectar con el servidor. Intenta nuevamente.");
