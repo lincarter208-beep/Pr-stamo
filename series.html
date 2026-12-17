@@ -151,49 +151,38 @@ main{max-width:1150px;margin:auto;padding:78px 13px 35px}
 <header>
  <div class="logo">L!N <span>SERIES</span></div>
  
-<button class="btn-volver-principal" onclick="volverPrincipal()">
-  ← Volver a L!N MOVIES
+<button onclick="volverPrincipal()">
+  VOLVER A L!N MOVIES
 </button>
-
-<script>
-function volverPrincipal() {
-  if (document.referrer.includes('/Pr-stamo/Lin-index.html')) {
-    history.back();
-  } else {
-    window.location.href =
-      'https://lincarter208-beep.github.io/Pr-stamo/Lin-index.html';
-  }
-}
-</script>
 
 </header>
 
-<main>
- <input id="search" class="search" type="search"
- placeholder="Buscar series..." oninput="filtrar()">
+< principal >
+ < input  id = "search"  class = "search"  type = "search"
+ placeholder = "Buscar series..."  oninput = "filtrar()" >
 
- <div class="heading">
-  <h2>Series</h2>
-  <small id="count">0 series</small>
- </div>
+ < div  class = "heading" >
+  < h2 > Serie </ h2 >
+  < small  id = " count" > 0 series </small>
+ </div>​​
 
- <div id="status" class="status">Conectando con el catálogo...</div>
- <div id="catalogo" class="grid"></div>
- <div id="empty" class="empty hidden">No se encontraron series.</div>
-</main>
+ < div  id = "status"  class = "status" > Conectando con el catálogo... </ div >
+ < div  id = "catalogo"  class = "grid" > </ div >
+ < div  id = "empty"  class = "empty hidden" > No se encontró serie. </ div >
+</main>​​
 
 <!-- DETALLES -->
-<section id="details">
- <div class="backdrop">
-  <button class="back-detail" onclick="cerrarDetalles()">‹</button>
-  <img id="detailImage" alt="">
- </div>
+< section  id = "details" >
+ < div  class = "backdrop" >
+  < button  class = "back-  detail " onclick = " cerrarDetalles ( ) " > ‹ </button>
+  < img  id = "detailImage"  alt = "" >
+ </div>​​
 
- <div class="detail-content">
-  <div class="detail-layout">
-   <img id="detailPoster" class="detail-poster" alt="">
-   <div>
-    <div class="detail-tag">SERIE</div>
+ < div  class = "detail-content" >
+  < div  class = "detail-layout" >
+   < img  id = "detailPoster"  class = "detail-poster"  alt = "" >
+   < div >
+    < div  class = "detail-tag" > SERIE </ div >
     <h1 id="detailTitle" class="detail-title"></h1>
    </div>
   </div>
@@ -968,6 +957,10 @@ async function iniciar(){
 
 iniciar();
 
+ function volverPrincipal() {
+  window.location.href =
+    "https://lincarter208-beep.github.io/Pr-stamo/Lin-index.html";
+ }
 </script>
 </body>
 </html>
