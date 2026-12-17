@@ -288,6 +288,84 @@ html, body {
 .top-weekly-card:active{
   transform:scale(.97);
 }
+  
+/* BOTÓN FLOTANTE */
+#btnPedidoFlotante {
+  position: fixed;
+  right: 16px;
+  bottom: 22px;
+  z-index: 9000;
+  padding: 13px 17px;
+  background: #18202d;
+  color: white;
+  border: 1px solid #ed2638;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px #0009;
+  cursor: pointer;
+}
+
+/* FONDO DE LA VENTANA */
+#ventanaPedidos {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000d;
+  padding: 15px;
+  align-items: center;
+  justify-content: center;
+}
+
+#ventanaPedidos.activa {
+  display: flex;
+}
+
+/* CAJA */
+.pedidos-caja {
+  width: 100%;
+  max-width: 600px;
+  height: 85%;
+  max-height: 750px;
+  background: #111722;
+  border: 1px solid #ed2638;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ENCABEZADO */
+.pedidos-header {
+  min-height: 48px;
+  padding: 0 14px;
+  background: #18202d;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: bold;
+}
+
+.pedidos-header button {
+  background: #ed2638;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 11px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* CONTENIDO */
+.pedidos-caja iframe {
+  width: 100%;
+  flex: 1;
+  border: 0;
+  background: #080a10;
+}
+
 </style>
 </head>
 
@@ -1858,6 +1936,14 @@ window.addEventListener("message", async function(event) {
     alert("No se pudo conectar con el servidor. Intenta nuevamente.");
   }
 });
+  
+function abrirVentanaPedidos(){
+  document.getElementById("ventanaPedidos").classList.add("activa");
+}
+
+function cerrarVentanaPedidos(){
+  document.getElementById("ventanaPedidos").classList.remove("activa");
+}
 </script>
 
 </body>
