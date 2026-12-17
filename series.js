@@ -2,9 +2,10 @@ window.LIN_EPISODIOS = window.LIN_EPISODIOS || [];
 
 window.LIN_EPISODIOS.push({
   id: 69346,
-  proveedor: "moviedays",
+  modo: "moviedays",
   automatico: true,
   temporadas: [
-    { numero: 1 }
+    { numero: 1, capitulos: 12 },
+    { numero: 2, capitulos: 10 }
   ]
 });
