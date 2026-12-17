@@ -4,144 +4,189 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#080a10">
-<title>L!N MOVIES - SERIES</title>
+<title>L!N SERIES</title>
 
 <style>
 :root{
- --bg:#080a10;--panel:#111722;--panel2:#182231;
- --red:#ed2638;--text:#fff;--muted:#9ba8b9;--border:#273243;
+  --bg:#080a10;
+  --panel:#111722;
+  --panel2:#182231;
+  --red:#ed2638;
+  --text:#fff;
+  --muted:#9ba8b9;
+  --border:#273243;
 }
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:white;font-family:Arial,sans-serif}
+html,body{
+  margin:0;min-height:100%;
+  background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
 body{overflow-x:hidden}
-button,input{font-family:inherit}
+button,input{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 
+/* ENCABEZADO */
 header{
- position:fixed;top:0;left:0;right:0;z-index:500;height:62px;
- display:flex;align-items:center;justify-content:space-between;
- padding:0 13px;background:#080a10f5;
- border-bottom:1px solid #273243;
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  height:58px;padding:0 15px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:#080a10f5;
+  border-bottom:1px solid var(--border);
 }
-.logo{font-size:21px;font-weight:900}
+.logo{font-size:20px;font-weight:900}
 .logo span{color:var(--red)}
 .back-app{
- padding:10px 12px;border:1px solid var(--red);
- border-radius:9px;background:#181f2b;color:white;
- font-size:12px;font-weight:900;
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:white;border-radius:8px;
+  padding:9px 12px;font-size:12px;font-weight:bold;
 }
 
-main{max-width:1150px;margin:auto;padding:78px 13px 35px}
-
+/* CATÁLOGO */
+main{
+  max-width:1150px;margin:auto;
+  padding:75px 13px 35px;
+}
 .search{
- width:100%;height:46px;padding:0 14px;
- border:1px solid var(--border);border-radius:10px;
- background:var(--panel);color:white;font-size:14px;outline:none;
+  width:100%;height:44px;padding:0 13px;
+  color:white;background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:9px;outline:none;
 }
 .search:focus{border-color:var(--red)}
-
 .heading{
- display:flex;justify-content:space-between;
- align-items:center;margin:23px 2px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+  margin:22px 2px 14px;
 }
-.heading h2{margin:0;font-size:19px}
-.heading small{color:var(--muted);font-size:12px}
-
+.heading h2{font-size:18px;margin:0}
+.heading small{font-size:12px;color:var(--muted)}
 .grid{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
- gap:17px 11px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px 11px;
 }
 .card{min-width:0;cursor:pointer}
 .poster{
- width:100%;aspect-ratio:2/3;object-fit:cover;
- display:block;border-radius:10px;background:var(--panel2);
+  display:block;width:100%;aspect-ratio:2/3;
+  object-fit:cover;border-radius:8px;
+  background:var(--panel2);
 }
 .card-title{
- margin-top:8px;font-size:12px;font-weight:900;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  margin-top:7px;font-size:12px;font-weight:bold;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.card-type{margin-top:4px;color:#ff6372;font-size:10px;font-weight:bold}
+.card-type{
+  margin-top:4px;color:#ff6372;
+  font-size:10px;font-weight:bold;
+}
 .card:active{transform:scale(.98)}
-
-.status{text-align:center;color:var(--muted);font-size:12px;padding:16px}
-.empty{text-align:center;padding:35px 10px;color:var(--muted)}
-
-#details{
- display:none;position:fixed;inset:0;z-index:700;
- overflow-y:auto;background:var(--bg);
+.status,.empty{
+  text-align:center;color:var(--muted);
+  font-size:12px;padding:18px 10px;
 }
-.backdrop{height:260px;position:relative;background:var(--panel)}
-.backdrop img{width:100%;height:100%;object-fit:cover}
+
+/* DETALLES */
+#details{
+  display:none;position:fixed;inset:0;z-index:700;
+  overflow-y:auto;background:var(--bg);
+}
+.backdrop{
+  height:245px;position:relative;background:var(--panel);
+}
+.backdrop img{
+  width:100%;height:100%;object-fit:cover;
+}
 .backdrop:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,var(--bg),transparent 90%);
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(0deg,var(--bg),transparent 90%);
 }
 .back-detail{
- position:absolute;z-index:2;top:15px;left:14px;
- width:42px;height:42px;border:0;border-radius:50%;
- background:#080a10dd;color:white;font-size:25px;
+  position:absolute;z-index:2;top:13px;left:13px;
+  width:40px;height:40px;border:0;border-radius:50%;
+  background:#080a10dd;color:white;font-size:25px;
 }
-.detail-content{position:relative;margin-top:-55px;padding:0 16px 35px}
-.detail-layout{display:flex;align-items:flex-end;gap:13px}
-.detail-poster{width:105px;aspect-ratio:2/3;object-fit:cover;border-radius:9px}
-.detail-tag{color:#ff6372;font-size:11px;font-weight:900}
-.detail-title{font-size:22px;margin:7px 0}
-.description{font-size:13px;line-height:1.6;color:#c1c8d2;margin:18px 0}
-
-.season-heading{font-size:16px;font-weight:900;margin:24px 0 13px}
+.detail-content{
+  position:relative;margin-top:-48px;
+  padding:0 15px 35px;
+}
+.detail-layout{
+  display:flex;align-items:flex-end;gap:12px;
+}
+.detail-poster{
+  width:100px;aspect-ratio:2/3;
+  object-fit:cover;border-radius:8px;
+}
+.detail-tag{
+  color:#ff6372;font-size:10px;font-weight:bold;
+}
+.detail-title{font-size:21px;margin:6px 0}
+.description{
+  font-size:13px;line-height:1.55;
+  color:#c1c8d2;margin:17px 0;
+}
+.season-heading{font-size:15px;margin:23px 0 12px}
 .season-buttons{
- display:flex;gap:9px;overflow-x:auto;padding-bottom:13px;
+  display:flex;gap:8px;overflow-x:auto;
+  padding-bottom:12px;
 }
 .season-btn{
- flex-shrink:0;padding:11px 15px;border:1px solid #303b4b;
- border-radius:9px;background:#18202d;color:white;font-weight:bold;
+  flex-shrink:0;padding:10px 13px;
+  border:1px solid var(--border);
+  border-radius:8px;background:var(--panel);
+  color:white;font-size:12px;font-weight:bold;
 }
-.season-btn.active{background:var(--red);border-color:var(--red)}
-
-.episode-list{display:flex;flex-direction:column;gap:9px}
+.season-btn.active{
+  background:var(--red);border-color:var(--red);
+}
+.episode-list{display:flex;flex-direction:column;gap:8px}
 .episode{
- display:flex;align-items:center;gap:12px;padding:12px;
- border:1px solid var(--border);border-radius:11px;
- background:var(--panel);cursor:pointer;
+  display:flex;align-items:center;gap:11px;
+  padding:11px;border:1px solid var(--border);
+  border-radius:9px;background:var(--panel);
+  cursor:pointer;
 }
 .episode-number{
- flex:0 0 38px;height:38px;display:grid;place-items:center;
- border-radius:9px;background:#182231;color:#ff6372;font-weight:900;
+  flex:0 0 36px;height:36px;
+  display:grid;place-items:center;
+  border-radius:8px;background:var(--panel2);
+  color:#ff6372;font-weight:bold;
 }
 .episode-info{flex:1;min-width:0}
 .episode-info strong{display:block;font-size:13px}
-.episode-info small{display:block;margin-top:5px;color:var(--muted);font-size:11px}
-.episode-play{font-size:20px;color:var(--red)}
+.episode-info small{
+  display:block;margin-top:4px;
+  color:var(--muted);font-size:11px;
+}
+.episode-play{color:var(--red);font-size:18px}
 .message{
- padding:18px;border:1px solid var(--border);
- border-radius:10px;background:var(--panel);
- color:var(--muted);font-size:13px;text-align:center;
+  padding:16px;border:1px solid var(--border);
+  border-radius:9px;background:var(--panel);
+  color:var(--muted);font-size:12px;text-align:center;
 }
 
-/* REPRODUCTOR INTEGRADO */
+/* REPRODUCTOR */
 #player{
- display:none;position:fixed;inset:0;z-index:1000;
- background:#000;align-items:center;justify-content:center;
+  display:none;position:fixed;inset:0;z-index:1000;
+  background:#000;align-items:center;justify-content:center;
 }
 #videoFrame,#videoMP4{
- width:100%;height:100%;border:0;background:#000;
+  width:100%;height:100%;border:0;background:#000;
 }
 #videoMP4{object-fit:contain}
-.player-top{
- position:absolute;z-index:1002;top:12px;left:12px;
-}
+.player-top{position:absolute;z-index:1002;top:12px;left:12px}
 .player-back{
- padding:11px 15px;border:0;border-radius:9px;
- background:var(--red);color:white;font-weight:900;
+  padding:10px 14px;border:0;border-radius:8px;
+  background:var(--red);color:white;font-weight:bold;
 }
 
 @media(min-width:600px){
- main{padding-left:22px;padding-right:22px}
- .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 15px}
+  main{padding-left:22px;padding-right:22px}
+  .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:19px 15px}
 }
 @media(min-width:950px){
- .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -149,71 +194,73 @@ main{max-width:1150px;margin:auto;padding:78px 13px 35px}
 <body>
 
 <header>
- <div class="logo">L!N <span>SERIES</span></div>
- 
-<button onclick="volverPrincipal()">
-  VOLVER A L!N MOVIES
-</button>
-
+  <div class="logo">L!N <span>SERIES</span></div>
+  <button class="back-app" onclick="volverPrincipal()">‹ L!N MOVIES</button>
 </header>
 
-< principal >
- < input  id = "search"  class = "search"  type = "search"
- placeholder = "Buscar series..."  oninput = "filtrar()" >
+<main>
+  <input
+    id="search"
+    class="search"
+    type="search"
+    placeholder="Buscar series..."
+    oninput="filtrar()"
+  >
 
- < div  class = "heading" >
-  < h2 > Serie </ h2 >
-  < small  id = " count" > 0 series </small>
- </div>​​
-
- < div  id = "status"  class = "status" > Conectando con el catálogo... </ div >
- < div  id = "catalogo"  class = "grid" > </ div >
- < div  id = "empty"  class = "empty hidden" > No se encontró serie. </ div >
-</main>​​
-
-<!-- DETALLES -->
-< section  id = "details" >
- < div  class = "backdrop" >
-  < button  class = "back-  detail " onclick = " cerrarDetalles ( ) " > ‹ </button>
-  < img  id = "detailImage"  alt = "" >
- </div>​​
-
- < div  class = "detail-content" >
-  < div  class = "detail-layout" >
-   < img  id = "detailPoster"  class = "detail-poster"  alt = "" >
-   < div >
-    < div  class = "detail-tag" > SERIE </ div >
-    <h1 id="detailTitle" class="detail-title"></h1>
-   </div>
+  <div class="heading">
+    <h2>Series</h2>
+    <small id="count">0 series</small>
   </div>
 
-  <p id="detailDesc" class="description"></p>
+  <div id="status" class="status">Conectando con el catálogo...</div>
+  <div id="catalogo" class="grid"></div>
+  <div id="empty" class="empty hidden">No se encontraron series.</div>
+</main>
 
-  <div id="seasonArea"></div>
- </div>
+<!-- DETALLES -->
+<section id="details">
+  <div class="backdrop">
+    <button class="back-detail" onclick="cerrarDetalles()">‹</button>
+    <img id="detailImage" alt="">
+  </div>
+
+  <div class="detail-content">
+    <div class="detail-layout">
+      <img id="detailPoster" class="detail-poster" alt="">
+      <div>
+        <div class="detail-tag">SERIE</div>
+        <h1 id="detailTitle" class="detail-title"></h1>
+      </div>
+    </div>
+
+    <p id="detailDesc" class="description"></p>
+    <div id="seasonArea"></div>
+  </div>
 </section>
 
 <!-- REPRODUCTOR -->
 <div id="player">
- <div class="player-top">
-  <button class="player-back" onclick="cerrarPlayer()">‹ VOLVER</button>
- </div>
+  <div class="player-top">
+    <button class="player-back" onclick="cerrarPlayer()">‹ VOLVER</button>
+  </div>
 
- <iframe id="videoFrame" class="hidden"
-  src="about:blank"
-  allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
-  allowfullscreen></iframe>
+  <iframe
+    id="videoFrame"
+    class="hidden"
+    src="about:blank"
+    allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+    allowfullscreen
+  ></iframe>
 
- <video id="videoMP4" class="hidden"
-  controls autoplay playsinline></video>
+  <video id="videoMP4" class="hidden" controls autoplay playsinline></video>
 </div>
 
 <script>
 "use strict";
 
-/* =========================================
- CONFIGURACIÓN: MISMAS CONEXIONES DE L!N
-========================================= */
+/* =====================================
+ CONFIGURACIÓN
+===================================== */
 
 const TMDB_API_KEY = "686e8f50b2135e3c32f670ec018df888";
 const TMDB_API_URL = "https://api.themoviedb.org/3";
@@ -228,739 +275,750 @@ const SERIES_URL =
 const API_BASE =
 "https://lin-admin-api.lincarter208.workers.dev";
 
+/*
+ MovieDays:
+ No publiques una clave privada en GitHub.
+ Lo recomendable es conectar aquí un Worker que
+ consulte MovieDays sin exponer la clave.
+*/
 const MOVIEDAYS_URL =
 "https://moviedays.lat/api/share.php";
 
-/* Coloca aquí la URL de una NUEVA clave protegida,
-   o configura el acceso a MovieDays mediante un Worker.
-   No publiques tu clave md_ en este archivo. */
 const MOVIEDAYS_API_KEY = "md_live_0b6ea1db1d5c6a2eae7243a29e5be792";
 
-/* Página principal */
+/* Aplicación principal */
 const MAIN_URL =
 "https://lincarter208-beep.github.io/Pr-stamo/Lin-index.html";
 
-/* =========================================
+/* =====================================
  VARIABLES
-========================================= */
+===================================== */
 
 let contenidoGitHub = [];
 let contenidoAdmin = [];
 let catalogo = [];
 let episodiosData = [];
-
 let listaVisible = [];
 let actual = null;
-let temporadaSeleccionada = null;
 let solicitudActual = 0;
 
 const cacheTMDB = new Map();
 const $ = id => document.getElementById(id);
 
-/* =========================================
- VOLVER A LA APLICACIÓN
-========================================= */
+/* =====================================
+ VOLVER A L!N MOVIES
+===================================== */
 
-function volverAplicacion(){
- window.location.href = MAIN_URL;
+function volverPrincipal(){
+  window.location.href = MAIN_URL + "?desdeSeries=1";
 }
 
-/* =========================================
+/* =====================================
  NORMALIZAR CONTENIDO
-========================================= */
+===================================== */
 
 function normalizarItem(item){
- if(!item || typeof item!=="object") return null;
+  if(!item || typeof item !== "object") return null;
 
- const nuevo = {...item};
+  const nuevo = {...item};
 
- nuevo.title =
-  item.title || item.titulo || item.nombre || item.name || "Sin título";
+  nuevo.title =
+    item.title || item.titulo || item.nombre || item.name || "Sin título";
 
- const tipo = String(
-  item.type || item.tipo || item.category ||
-  item.media_type || "movie"
- ).toLowerCase();
+  const tipo = String(
+    item.type || item.tipo || item.category ||
+    item.media_type || "movie"
+  ).toLowerCase();
 
- nuevo.type =
-  ["serie","series","tv","show"].includes(tipo) ? "serie" : "movie";
+  nuevo.type =
+    ["serie","series","tv","show"].includes(tipo) ? "serie" : "movie";
 
- nuevo.id = item.id ?? item.tmdb ?? item.tmdb_id ?? 0;
+  nuevo.id = item.id ?? item.tmdb ?? item.tmdb_id ?? 0;
 
- nuevo.poster =
-  item.poster || item.poster_path || item.imagen || "";
+  nuevo.poster =
+    item.poster || item.poster_path || item.imagen || "";
 
- nuevo.backdrop =
-  item.backdrop || item.backdrop_path || item.fondo || "";
+  nuevo.backdrop =
+    item.backdrop || item.backdrop_path || item.fondo || "";
 
- nuevo.overview =
-  item.overview || item.resumen || item.descripcion || "";
+  nuevo.overview =
+    item.overview || item.resumen || item.descripcion || "";
 
- nuevo.destacado = item.destacado === true ||
-  item.destacado === 1 || item.destacado === "true";
+  nuevo.destacado =
+    item.destacado === true ||
+    item.destacado === 1 ||
+    item.destacado === "true";
 
- return nuevo;
+  return nuevo;
 }
 
-/* =========================================
+/* =====================================
  CARGAR CONTENIDO.JS
-========================================= */
+===================================== */
 
 async function cargarContenidoGitHub(){
- window.LIN_CONTENIDO = undefined;
+  window.LIN_CONTENIDO = undefined;
 
- const anterior = document.getElementById("scriptContenido");
- if(anterior) anterior.remove();
+  const anterior = $("scriptContenido");
+  if(anterior) anterior.remove();
 
- await new Promise((resolve,reject)=>{
-  const script = document.createElement("script");
-  script.id = "scriptContenido";
-  script.src = CONTENIDO_URL+"?v="+Date.now();
+  await new Promise((resolve,reject)=>{
+    const script = document.createElement("script");
+    script.id = "scriptContenido";
+    script.src = CONTENIDO_URL + "?v=" + Date.now();
 
-  script.onload = ()=>{
-   if(!Array.isArray(window.LIN_CONTENIDO)){
-    reject(new Error("contenido.js no devolvió LIN_CONTENIDO"));
-    return;
-   }
+    script.onload = ()=>{
+      if(!Array.isArray(window.LIN_CONTENIDO)){
+        reject(new Error("contenido.js no devolvió LIN_CONTENIDO"));
+        return;
+      }
 
-   contenidoGitHub = window.LIN_CONTENIDO
-    .map(normalizarItem).filter(Boolean);
+      contenidoGitHub =
+        window.LIN_CONTENIDO.map(normalizarItem).filter(Boolean);
 
-   resolve();
-  };
+      resolve();
+    };
 
-  script.onerror = ()=>reject(new Error("No se pudo cargar contenido.js"));
-  document.head.appendChild(script);
- });
+    script.onerror = ()=>reject(new Error("No se pudo cargar contenido.js"));
+    document.head.appendChild(script);
+  });
 }
 
-/* =========================================
- CARGAR CATÁLOGO DEL ADMINISTRADOR
-========================================= */
+/* =====================================
+ CARGAR CATÁLOGO ADMIN
+===================================== */
 
 async function cargarCatalogoAdmin(){
- try{
-  const respuesta = await fetch(API_BASE+"/api/catalogo",{
-   cache:"no-store"
-  });
+  try{
+    const respuesta = await fetch(API_BASE + "/api/catalogo", {
+      cache:"no-store"
+    });
 
-  if(!respuesta.ok) throw new Error("HTTP "+respuesta.status);
+    if(!respuesta.ok) throw new Error("HTTP " + respuesta.status);
 
-  const datos = await respuesta.json();
-  let registros = [];
+    const datos = await respuesta.json();
+    let registros = [];
 
-  if(Array.isArray(datos)) registros = datos;
-  else if(Array.isArray(datos.catalogo)) registros = datos.catalogo;
-  else if(Array.isArray(datos.contenido)) registros = datos.contenido;
-  else if(Array.isArray(datos.items)) registros = datos.items;
-  else if(Array.isArray(datos.data)) registros = datos.data;
+    if(Array.isArray(datos)) registros = datos;
+    else if(Array.isArray(datos.catalogo)) registros = datos.catalogo;
+    else if(Array.isArray(datos.contenido)) registros = datos.contenido;
+    else if(Array.isArray(datos.items)) registros = datos.items;
+    else if(Array.isArray(datos.data)) registros = datos.data;
 
-  contenidoAdmin = registros.map(normalizarItem).filter(Boolean);
+    contenidoAdmin = registros.map(normalizarItem).filter(Boolean);
 
- }catch(error){
-  console.error("Administrador:",error);
-  contenidoAdmin = [];
- }
+  }catch(error){
+    console.error("Administrador:", error);
+    contenidoAdmin = [];
+  }
 }
 
-/* =========================================
+/* =====================================
  CARGAR SERIES.JS
-========================================= */
+===================================== */
 
 async function cargarSeries(){
- episodiosData = [];
- window.LIN_EPISODIOS = [];
+  episodiosData = [];
+  window.LIN_EPISODIOS = [];
 
- const anterior = document.getElementById("scriptSeries");
- if(anterior) anterior.remove();
+  const anterior = $("scriptSeries");
+  if(anterior) anterior.remove();
 
- await new Promise((resolve,reject)=>{
-  const script = document.createElement("script");
-  script.id = "scriptSeries";
-  script.src = SERIES_URL+"?v="+Date.now();
+  await new Promise((resolve,reject)=>{
+    const script = document.createElement("script");
+    script.id = "scriptSeries";
+    script.src = SERIES_URL + "?v=" + Date.now();
 
-  script.onload = ()=>{
-   if(!Array.isArray(window.LIN_EPISODIOS)){
-    reject(new Error("series.js no contiene LIN_EPISODIOS"));
-    return;
-   }
+    script.onload = ()=>{
+      if(!Array.isArray(window.LIN_EPISODIOS)){
+        reject(new Error("series.js no contiene LIN_EPISODIOS"));
+        return;
+      }
 
-   episodiosData = window.LIN_EPISODIOS;
-   resolve();
-  };
+      episodiosData = window.LIN_EPISODIOS;
+      resolve();
+    };
 
-  script.onerror = ()=>reject(new Error("No se pudo cargar series.js"));
-  document.head.appendChild(script);
- });
+    script.onerror = ()=>reject(new Error("No se pudo cargar series.js"));
+    document.head.appendChild(script);
+  });
 }
 
-/* =========================================
- UNIR CATÁLOGOS: SOLO SERIES
-========================================= */
+/* =====================================
+ UNIR CATÁLOGOS
+===================================== */
 
 function combinarCatalogos(){
- const mapa = new Map();
+  const mapa = new Map();
 
- [...contenidoGitHub,...contenidoAdmin].forEach(item=>{
-  if(item.type!=="serie") return;
+  [...contenidoGitHub, ...contenidoAdmin].forEach(item=>{
+    if(item.type !== "serie") return;
 
-  const clave = String(item.id)+"_serie";
+    const clave = String(item.id) + "_serie";
 
-  if(mapa.has(clave)){
-   mapa.set(clave,{...mapa.get(clave),...item});
-  }else{
-   mapa.set(clave,item);
-  }
- });
+    if(mapa.has(clave)){
+      mapa.set(clave, {...mapa.get(clave), ...item});
+    }else{
+      mapa.set(clave, item);
+    }
+  });
 
- catalogo = Array.from(mapa.values());
+  catalogo = Array.from(mapa.values());
 }
 
-/* =========================================
+/* =====================================
  IMÁGENES
-========================================= */
+===================================== */
 
 function imagenFallback(){
- return "data:image/svg+xml;charset=UTF-8,"+
- encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450">'+
-  '<rect width="100%" height="100%" fill="#182231"/>'+
-  '<text x="50%" y="50%" fill="#8794a8" font-size="22" text-anchor="middle">L!N</text>'+
-  '</svg>'
- );
+  return "data:image/svg+xml;charset=UTF-8," +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="300" height="450">' +
+      '<rect width="100%" height="100%" fill="#182231"/>' +
+      '<text x="50%" y="50%" fill="#8794a8" font-size="22" text-anchor="middle">L!N</text>' +
+      '</svg>'
+    );
 }
 
 function imagen(url){
- return typeof url==="string" && /^https?:\/\//i.test(url)
-  ? url : imagenFallback();
+  return typeof url === "string" && /^https?:\/\//i.test(url)
+    ? url : imagenFallback();
 }
 
 function rutaImagen(ruta,tamano="w500"){
- if(!ruta) return "";
- if(/^https?:\/\//i.test(ruta)) return ruta;
- return TMDB_IMAGE_URL+tamano+ruta;
+  if(!ruta) return "";
+  if(/^https?:\/\//i.test(ruta)) return ruta;
+  return TMDB_IMAGE_URL + tamano + ruta;
 }
 
-/* =========================================
- TMDB: SOLO INFORMACIÓN
-========================================= */
+/* =====================================
+ TMDB: SOLO METADATOS
+===================================== */
 
 async function consultarTMDB(item){
- if(!item.id || !/^\d+$/.test(String(item.id))) return null;
+  if(!item.id || !/^\d+$/.test(String(item.id))) return null;
 
- const clave = "tv:"+item.id;
- if(cacheTMDB.has(clave)) return cacheTMDB.get(clave);
+  const clave = "tv:" + item.id;
+  if(cacheTMDB.has(clave)) return cacheTMDB.get(clave);
 
- const solicitud = (async()=>{
-  const respuesta = await fetch(
-   TMDB_API_URL+"/tv/"+item.id+
-   "?api_key="+encodeURIComponent(TMDB_API_KEY)+
-   "&language=es-ES"
-  );
+  const solicitud = (async()=>{
+    const respuesta = await fetch(
+      TMDB_API_URL + "/tv/" + item.id +
+      "?api_key=" + encodeURIComponent(TMDB_API_KEY) +
+      "&language=es-ES"
+    );
 
-  if(!respuesta.ok) throw new Error("TMDB HTTP "+respuesta.status);
+    if(!respuesta.ok) throw new Error("TMDB HTTP " + respuesta.status);
+    return await respuesta.json();
+  })();
 
-  return await respuesta.json();
- })();
+  cacheTMDB.set(clave, solicitud);
 
- cacheTMDB.set(clave,solicitud);
-
- try{
-  return await solicitud;
- }catch(error){
-  cacheTMDB.delete(clave);
-  throw error;
- }
+  try{
+    return await solicitud;
+  }catch(error){
+    cacheTMDB.delete(clave);
+    throw error;
+  }
 }
 
 async function obtenerContenido(item){
- try{
-  const datos = await consultarTMDB(item);
+  try{
+    const datos = await consultarTMDB(item);
+    if(!datos) return item;
 
-  if(!datos) return item;
+    return {
+      ...item,
+      title: datos.name || datos.original_name || item.title,
+      poster: rutaImagen(datos.poster_path) || item.poster,
+      backdrop: rutaImagen(datos.backdrop_path, "w1280") ||
+        item.backdrop || item.poster,
+      overview: datos.overview || item.overview,
+      year: (datos.first_air_date || "").slice(0,4),
+      rating: datos.vote_average || 0
+    };
 
-  return {
-   ...item,
-   title:datos.name || datos.original_name || item.title,
-   poster:rutaImagen(datos.poster_path) || item.poster,
-   backdrop:rutaImagen(datos.backdrop_path,"w1280") ||
-    item.backdrop || item.poster,
-   overview:datos.overview || item.overview,
-   year:(datos.first_air_date || "").slice(0,4),
-   rating:datos.vote_average || 0
-  };
- }catch(error){
-  console.warn("TMDB:",item.title,error);
-  return item;
- }
+  }catch(error){
+    console.warn("TMDB:", item.title, error);
+    return item;
+  }
 }
 
-/* =========================================
- MOSTRAR CATÁLOGO
-========================================= */
+/* =====================================
+ CARGAR CATÁLOGO
+===================================== */
 
 async function cargarCatalogo(){
- $("status").textContent="Conectando con GitHub...";
+  $("status").textContent = "Conectando con GitHub...";
 
- try{
-  await cargarContenidoGitHub();
- }catch(error){
-  console.error(error);
- }
+  try{
+    await cargarContenidoGitHub();
+  }catch(error){
+    console.error(error);
+  }
 
- $("status").textContent="Conectando con administrador...";
- await cargarCatalogoAdmin();
+  $("status").textContent = "Conectando con administrador...";
+  await cargarCatalogoAdmin();
 
- combinarCatalogos();
+  combinarCatalogos();
 
- $("status").textContent="Cargando información de las series...";
+  $("status").textContent = "Cargando información de las series...";
 
- const preparados = await Promise.all(
-  catalogo.map(obtenerContenido)
- );
+  const preparados = await Promise.all(
+    catalogo.map(obtenerContenido)
+  );
 
- catalogo = preparados.filter(Boolean);
- listaVisible = [...catalogo];
+  catalogo = preparados.filter(Boolean);
+  listaVisible = [...catalogo];
 
- renderizarCatalogo();
+  renderizarCatalogo();
 
- $("status").textContent =
-  catalogo.length+" series disponibles";
+  $("status").textContent = catalogo.length + " series disponibles";
 
- if(!catalogo.length){
-  $("empty").classList.remove("hidden");
-  $("status").textContent="No hay series en el catálogo.";
- }
+  if(!catalogo.length){
+    $("empty").classList.remove("hidden");
+    $("status").textContent = "No hay series en el catálogo.";
+  }
 
- try{
-  await cargarSeries();
- }catch(error){
-  console.error("Series.js:",error);
- }
+  try{
+    await cargarSeries();
+  }catch(error){
+    console.error("Series.js:", error);
+  }
 }
 
-/* =========================================
+/* =====================================
  TARJETAS
-========================================= */
+===================================== */
 
 function renderizarCatalogo(){
- const contenedor = $("catalogo");
- contenedor.innerHTML = "";
+  const contenedor = $("catalogo");
+  contenedor.innerHTML = "";
 
- listaVisible.forEach(item=>{
-  const tarjeta = document.createElement("div");
-  tarjeta.className = "card";
+  listaVisible.forEach(item=>{
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "card";
 
-  const poster = document.createElement("img");
-  poster.className = "poster";
-  poster.loading = "lazy";
-  poster.src = imagen(item.poster);
-  poster.alt = item.title;
-  poster.onerror = ()=>poster.src=imagenFallback();
+    const poster = document.createElement("img");
+    poster.className = "poster";
+    poster.loading = "lazy";
+    poster.src = imagen(item.poster);
+    poster.alt = item.title;
+    poster.onerror = ()=>poster.src = imagenFallback();
 
-  const titulo = document.createElement("div");
-  titulo.className = "card-title";
-  titulo.textContent = item.title;
+    const titulo = document.createElement("div");
+    titulo.className = "card-title";
+    titulo.textContent = item.title;
 
-  const tipo = document.createElement("div");
-  tipo.className = "card-type";
-  tipo.textContent = "SERIE";
+    const tipo = document.createElement("div");
+    tipo.className = "card-type";
+    tipo.textContent = "SERIE";
 
-  tarjeta.append(poster,titulo,tipo);
-  tarjeta.onclick = ()=>abrirDetalles(item);
+    tarjeta.append(poster, titulo, tipo);
+    tarjeta.onclick = ()=>abrirDetalles(item);
 
-  contenedor.append(tarjeta);
- });
+    contenedor.append(tarjeta);
+  });
 
- $("count").textContent=listaVisible.length+" series";
- $("empty").classList.toggle("hidden",listaVisible.length!==0);
+  $("count").textContent = listaVisible.length + " series";
+  $("empty").classList.toggle("hidden", listaVisible.length !== 0);
 }
 
-/* =========================================
+/* =====================================
  BUSCADOR
-========================================= */
+===================================== */
 
 function filtrar(){
- const q = $("search").value.toLowerCase().trim();
+  const q = $("search").value.toLowerCase().trim();
 
- listaVisible = catalogo.filter(item=>
-  item.title.toLowerCase().includes(q)
- );
+  listaVisible = catalogo.filter(item=>
+    item.title.toLowerCase().includes(q)
+  );
 
- renderizarCatalogo();
+  renderizarCatalogo();
 }
 
-/* =========================================
+/* =====================================
  DETALLES
-========================================= */
+===================================== */
 
 function abrirDetalles(item){
- actual = item;
+  actual = item;
 
- $("detailTitle").textContent=item.title;
- $("detailImage").src=imagen(item.backdrop || item.poster);
- $("detailPoster").src=imagen(item.poster || item.backdrop);
- $("detailDesc").textContent=item.overview || "Información no disponible.";
+  $("detailTitle").textContent = item.title;
+  $("detailImage").src = imagen(item.backdrop || item.poster);
+  $("detailPoster").src = imagen(item.poster || item.backdrop);
+  $("detailDesc").textContent =
+    item.overview || "Información no disponible.";
 
- $("details").style.display="block";
- $("details").scrollTop=0;
+  $("details").style.display = "block";
+  $("details").scrollTop = 0;
 
- mostrarTemporadas(item);
+  mostrarTemporadas(item);
 }
 
 function cerrarDetalles(){
- if($("player").style.display==="flex") return;
- $("details").style.display="none";
- actual=null;
+  if($("player").style.display === "flex") return;
+
+  $("details").style.display = "none";
+  actual = null;
 }
 
-/* =========================================
- BUSCAR CONFIGURACIÓN DE LA SERIE
-========================================= */
+/* =====================================
+ BUSCAR SERIE EN SERIES.JS
+===================================== */
 
 function buscarSeriePorID(id){
- return episodiosData.find(x=>String(x.id)===String(id));
+  return episodiosData.find(x=>String(x.id) === String(id));
 }
 
-/* =========================================
+/* =====================================
  TEMPORADAS
-========================================= */
+===================================== */
 
 function mostrarTemporadas(serie){
- const area=$("seasonArea");
- area.innerHTML="";
+  const area = $("seasonArea");
+  area.innerHTML = "";
 
- const datos=buscarSeriePorID(serie.id);
+  const datos = buscarSeriePorID(serie.id);
 
- const titulo=document.createElement("h3");
- titulo.className="season-heading";
- titulo.textContent="TEMPORADAS";
+  const titulo = document.createElement("h3");
+  titulo.className = "season-heading";
+  titulo.textContent = "TEMPORADAS";
+  area.append(titulo);
 
- area.append(titulo);
-
- if(!datos || !Array.isArray(datos.temporadas) ||
-    !datos.temporadas.length){
-  area.innerHTML+='<div class="message">Todavía no se agregaron temporadas para esta serie.</div>';
-  return;
- }
-
- const botones=document.createElement("div");
- botones.className="season-buttons";
-
- const lista=document.createElement("div");
- lista.className="episode-list";
-
- area.append(botones,lista);
-
- datos.temporadas.forEach((temporada,index)=>{
-  const boton=document.createElement("button");
-  boton.className="season-btn";
-  boton.textContent="Temporada "+temporada.numero;
-
-  boton.onclick=()=>{
-   seleccionarTemporada(datos,temporada,boton,botones,lista);
-  };
-
-  botones.append(boton);
-
-  if(index===0){
-   seleccionarTemporada(datos,temporada,boton,botones,lista);
+  if(!datos || !Array.isArray(datos.temporadas) ||
+     !datos.temporadas.length){
+    area.innerHTML +=
+      '<div class="message">Todavía no se agregaron temporadas para esta serie.</div>';
+    return;
   }
- });
+
+  const botones = document.createElement("div");
+  botones.className = "season-buttons";
+
+  const lista = document.createElement("div");
+  lista.className = "episode-list";
+
+  area.append(botones, lista);
+
+  datos.temporadas.forEach((temporada,index)=>{
+    const boton = document.createElement("button");
+    boton.className = "season-btn";
+    boton.textContent = "Temporada " + temporada.numero;
+
+    boton.onclick = ()=>{
+      seleccionarTemporada(datos, temporada, boton, botones, lista);
+    };
+
+    botones.append(boton);
+
+    if(index === 0){
+      seleccionarTemporada(datos, temporada, boton, botones, lista);
+    }
+  });
 }
 
-/* =========================================
+/* =====================================
  CAPÍTULOS
-========================================= */
+===================================== */
 
 function seleccionarTemporada(datos,temporada,botonActivo,botones,lista){
- temporadaSeleccionada=temporada;
+  botones.querySelectorAll(".season-btn").forEach(b=>{
+    b.classList.toggle("active", b === botonActivo);
+  });
 
- botones.querySelectorAll(".season-btn").forEach(b=>{
-  b.classList.toggle("active",b===botonActivo);
- });
+  lista.innerHTML = "";
 
- lista.innerHTML="";
+  let capitulos = temporada.capitulos;
 
- let capitulos=temporada.capitulos;
+  if(typeof capitulos === "number"){
+    capitulos = Array.from({length:capitulos},(_,i)=>({
+      numero:i+1
+    }));
+  }
 
- // Aceptar cantidades manuales o listas de capítulos.
- if(typeof capitulos==="number"){
-  capitulos=Array.from({length:capitulos},(_,i)=>({
-   numero:i+1
-  }));
- }
+  if(!Array.isArray(capitulos) || !capitulos.length){
+    lista.innerHTML =
+      '<div class="message">No hay capítulos configurados.</div>';
+    return;
+  }
 
- if(!Array.isArray(capitulos) || !capitulos.length){
-  lista.innerHTML='<div class="message">No hay capítulos configurados.</div>';
-  return;
- }
+  capitulos.forEach((capitulo,index)=>{
+    const numero = Number(capitulo.numero || index+1);
 
- capitulos.forEach((capitulo,index)=>{
-  const numero=Number(capitulo.numero || index+1);
+    const fila = document.createElement("div");
+    fila.className = "episode";
 
-  const fila=document.createElement("div");
-  fila.className="episode";
+    const n = document.createElement("div");
+    n.className = "episode-number";
+    n.textContent = String(numero).padStart(2,"0");
 
-  const n=document.createElement("div");
-  n.className="episode-number";
-  n.textContent=String(numero).padStart(2,"0");
+    const info = document.createElement("div");
+    info.className = "episode-info";
 
-  const info=document.createElement("div");
-  info.className="episode-info";
+    const nombre = document.createElement("strong");
+    nombre.textContent = capitulo.titulo || "Episodio " + numero;
 
-  const nombre=document.createElement("strong");
-  nombre.textContent=capitulo.titulo || "Episodio "+numero;
+    const detalle = document.createElement("small");
+    detalle.textContent =
+      "Temporada " + temporada.numero + " · Episodio " + numero;
 
-  const detalle=document.createElement("small");
-  detalle.textContent="Temporada "+temporada.numero+" · Episodio "+numero;
+    info.append(nombre, detalle);
 
-  info.append(nombre,detalle);
+    const play = document.createElement("div");
+    play.className = "episode-play";
+    play.textContent = "▶";
 
-  const play=document.createElement("div");
-  play.className="episode-play";
-  play.textContent="▶";
+    fila.append(n, info, play);
+    fila.onclick = ()=>reproducirCapitulo(datos, temporada, capitulo);
 
-  fila.append(n,info,play);
-  fila.onclick=()=>reproducirCapitulo(datos,temporada,capitulo);
-
-  lista.append(fila);
- });
+    lista.append(fila);
+  });
 }
 
-/* =========================================
+/* =====================================
  BUSCAR URL EN RESPUESTA MOVIEDAYS
-========================================= */
+===================================== */
 
 function buscarUrl(obj,profundidad=0){
- if(!obj || profundidad>12) return "";
+  if(!obj || profundidad > 12) return "";
 
- if(typeof obj==="string"){
-  const valor=obj.trim();
-  return /^https?:\/\//i.test(valor) ? valor : "";
- }
-
- if(Array.isArray(obj)){
-  for(const elemento of obj){
-   const encontrada=buscarUrl(elemento,profundidad+1);
-   if(encontrada) return encontrada;
+  if(typeof obj === "string"){
+    const valor = obj.trim();
+    return /^https?:\/\//i.test(valor) ? valor : "";
   }
+
+  if(Array.isArray(obj)){
+    for(const elemento of obj){
+      const encontrada = buscarUrl(elemento, profundidad+1);
+      if(encontrada) return encontrada;
+    }
+    return "";
+  }
+
+  if(typeof obj !== "object") return "";
+
+  const campos = [
+    "embed_url","iframe_url","player_url","video_url",
+    "stream_url","url","link","file","src",
+    "embed","iframe","player","source"
+  ];
+
+  for(const campo of campos){
+    if(obj[campo]){
+      const encontrada = buscarUrl(obj[campo], profundidad+1);
+      if(encontrada) return encontrada;
+    }
+  }
+
+  for(const [clave,valor] of Object.entries(obj)){
+    if(campos.includes(clave)) continue;
+
+    const encontrada = buscarUrl(valor, profundidad+1);
+    if(encontrada) return encontrada;
+  }
+
   return "";
- }
-
- if(typeof obj!=="object") return "";
-
- const campos=[
-  "embed_url","iframe_url","player_url","video_url",
-  "stream_url","url","link","file","src",
-  "embed","iframe","player","source"
- ];
-
- for(const campo of campos){
-  if(obj[campo]){
-   const encontrada=buscarUrl(obj[campo],profundidad+1);
-   if(encontrada) return encontrada;
-  }
- }
-
- for(const [clave,valor] of Object.entries(obj)){
-  if(campos.includes(clave)) continue;
-  const encontrada=buscarUrl(valor,profundidad+1);
-  if(encontrada) return encontrada;
- }
-
- return "";
 }
 
-/* =========================================
+/* =====================================
  CONSULTAR MOVIEDAYS
-========================================= */
+===================================== */
 
 async function consultarMovieDays(id,temporada,capitulo){
- if(!MOVIEDAYS_API_KEY){
-  throw new Error("Falta configurar el acceso protegido a MovieDays.");
- }
+  if(!MOVIEDAYS_API_KEY ||
+     MOVIEDAYS_API_KEY.startsWith("PON_AQUI")){
+    throw new Error("Falta configurar MovieDays. Usa una clave nueva o un Worker protegido.");
+  }
 
- const parametros=new URLSearchParams();
+  const parametros = new URLSearchParams();
 
- parametros.set("tmdb",String(id));
- parametros.set("type","serie");
- parametros.set("se",String(temporada));
- parametros.set("ep",String(capitulo));
+  parametros.set("tmdb", String(id));
+  parametros.set("type", "serie");
+  parametros.set("se", String(temporada));
+  parametros.set("ep", String(capitulo));
+  parametros.set("key", MOVIEDAYS_API_KEY);
+  parametros.set("api_key", MOVIEDAYS_API_KEY);
 
- // La clave se agrega desde una configuración protegida.
- parametros.set("key",MOVIEDAYS_API_KEY);
- parametros.set("api_key",MOVIEDAYS_API_KEY);
+  const respuesta = await fetch(
+    MOVIEDAYS_URL + "?" + parametros.toString(),
+    {
+      method:"GET",
+      headers:{"Accept":"application/json"},
+      cache:"no-store"
+    }
+  );
 
- const respuesta=await fetch(
-  MOVIEDAYS_URL+"?"+parametros.toString(),
-  {method:"GET",headers:{"Accept":"application/json"},cache:"no-store"}
- );
+  const texto = await respuesta.text();
 
- const texto=await respuesta.text();
+  if(!respuesta.ok){
+    throw new Error("MovieDays HTTP " + respuesta.status);
+  }
 
- if(!respuesta.ok){
-  throw new Error("MovieDays HTTP "+respuesta.status);
- }
+  let json;
 
- let json;
+  try{
+    json = JSON.parse(texto);
+  }catch(error){
+    throw new Error("MovieDays no devolvió JSON válido.");
+  }
 
- try{
-  json=JSON.parse(texto);
- }catch(error){
-  throw new Error("MovieDays no devolvió JSON válido.");
- }
+  if(json.success === false){
+    throw new Error(json.message || json.error || "No se encontró el capítulo.");
+  }
 
- if(json.success===false){
-  throw new Error(json.message || json.error || "No se encontró el capítulo.");
- }
+  const datos = json.data || json.result || json;
+  const url = buscarUrl(datos) || buscarUrl(json);
 
- const datos=json.data || json.result || json;
- const url=buscarUrl(datos) || buscarUrl(json);
+  if(!url){
+    throw new Error("No se encontró el reproductor en la respuesta.");
+  }
 
- if(!url) throw new Error("No se encontró el reproductor en la respuesta.");
-
- return url;
+  return url;
 }
 
-/* =========================================
- REPRODUCCIÓN
-========================================= */
+/* =====================================
+ REPRODUCTOR
+===================================== */
 
 function abrirReproductor(){
- $("details").style.display="none";
- $("player").style.display="flex";
+  $("details").style.display = "none";
+  $("player").style.display = "flex";
 }
 
 function detenerReproductor(){
- $("videoMP4").pause();
- $("videoMP4").removeAttribute("src");
- $("videoMP4").load();
- $("videoFrame").src="about:blank";
- $("videoFrame").classList.add("hidden");
- $("videoMP4").classList.add("hidden");
+  $("videoMP4").pause();
+  $("videoMP4").removeAttribute("src");
+  $("videoMP4").load();
+
+  $("videoFrame").src = "about:blank";
+  $("videoFrame").classList.add("hidden");
+  $("videoMP4").classList.add("hidden");
 }
 
 function esMP4(url){
- return /\.mp4(?:$|\?)/i.test(url) ||
-        /\.m3u8(?:$|\?)/i.test(url);
-}
-
-function reproducirURL(url,tipo){
- if(!urlValida(url)){
-  throw new Error("El enlace no es válido.");
- }
-
- detenerReproductor();
-
- if(tipo==="mp4" || esMP4(url)){
-  $("videoMP4").src=url;
-  $("videoMP4").classList.remove("hidden");
- }else{
-  $("videoFrame").src=url;
-  $("videoFrame").classList.remove("hidden");
- }
-
- abrirReproductor();
+  return /\.mp4(?:$|\?)/i.test(url) ||
+         /\.m3u8(?:$|\?)/i.test(url);
 }
 
 function urlValida(url){
- try{
-  const u=new URL(url);
-  return u.protocol==="https:" || u.protocol==="http:";
- }catch(e){
-  return false;
- }
+  try{
+    const u = new URL(url);
+    return u.protocol === "https:" || u.protocol === "http:";
+  }catch(e){
+    return false;
+  }
 }
 
-/* =========================================
+function reproducirURL(url,tipo){
+  if(!urlValida(url)){
+    throw new Error("El enlace no es válido.");
+  }
+
+  detenerReproductor();
+
+  if(tipo === "mp4" || esMP4(url)){
+    $("videoMP4").src = url;
+    $("videoMP4").classList.remove("hidden");
+  }else{
+    $("videoFrame").src = url;
+    $("videoFrame").classList.remove("hidden");
+  }
+
+  abrirReproductor();
+}
+
+/* =====================================
  REPRODUCIR EPISODIO
-========================================= */
+===================================== */
 
 async function reproducirCapitulo(serie,temporada,capitulo){
- const solicitud=++solicitudActual;
+  const solicitud = ++solicitudActual;
+  const numero = Number(capitulo.numero || 1);
 
- const numero=Number(capitulo.numero || 1);
- const modo=String(
-  capitulo.modo || capitulo.tipo ||
-  serie.modo || "moviedays"
- ).toLowerCase();
+  const modo = String(
+    capitulo.modo || capitulo.tipo ||
+    serie.modo || "moviedays"
+  ).toLowerCase();
 
- try{
-  // Enlace manual MP4 o iframe.
-  const urlManual=capitulo.url || capitulo.enlace ||
-                  capitulo.video || "";
+  try{
+    const urlManual =
+      capitulo.url || capitulo.enlace || capitulo.video || "";
 
-  if(urlManual){
-   const tipo=modo.includes("mp4") ? "mp4" :
-    (modo==="iframe" || modo==="iframe_manual" ||
-     modo==="embed" ? "iframe" : "");
+    if(urlManual){
+      const tipo = modo.includes("mp4") ? "mp4" :
+        (modo === "iframe" || modo === "iframe_manual" ||
+         modo === "embed" ? "iframe" : "");
 
-   if(!tipo) throw new Error("Indica si el capítulo es MP4 o iframe.");
+      if(!tipo){
+        throw new Error("Indica si el capítulo es MP4 o iframe.");
+      }
 
-   if(solicitud!==solicitudActual) return;
-   reproducirURL(urlManual,tipo);
-   return;
+      if(solicitud !== solicitudActual) return;
+
+      reproducirURL(urlManual, tipo);
+      return;
+    }
+
+    if(modo === "moviedays" || serie.modo === "moviedays"){
+      const url = await consultarMovieDays(
+        serie.id, temporada.numero, numero
+      );
+
+      if(solicitud !== solicitudActual) return;
+
+      reproducirURL(url, "iframe");
+      return;
+    }
+
+    throw new Error("Este capítulo no tiene un enlace configurado.");
+
+  }catch(error){
+    if(solicitud !== solicitudActual) return;
+
+    console.error(error);
+    alert("No se pudo reproducir el capítulo: " + error.message);
   }
-
-  // MovieDays.
-  if(modo==="moviedays" || serie.modo==="moviedays"){
-   const url=await consultarMovieDays(
-    serie.id,temporada.numero,numero
-   );
-
-   if(solicitud!==solicitudActual) return;
-
-   reproducirURL(url,"iframe");
-   return;
-  }
-
-  throw new Error("Este capítulo no tiene un enlace configurado.");
-
- }catch(error){
-  if(solicitud!==solicitudActual) return;
-  console.error(error);
-  alert("No se pudo reproducir el capítulo: "+error.message);
- }
 }
 
-/* =========================================
+/* =====================================
  CERRAR REPRODUCTOR
-========================================= */
+===================================== */
 
 function cerrarPlayer(){
- solicitudActual++;
- detenerReproductor();
- $("player").style.display="none";
- $("details").style.display=actual ? "block" : "none";
+  solicitudActual++;
+  detenerReproductor();
+
+  $("player").style.display = "none";
+  $("details").style.display = actual ? "block" : "none";
 }
 
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"){
-  if($("player").style.display==="flex") cerrarPlayer();
-  else if($("details").style.display==="block") cerrarDetalles();
- }
+  if(e.key === "Escape"){
+    if($("player").style.display === "flex"){
+      cerrarPlayer();
+    }else if($("details").style.display === "block"){
+      cerrarDetalles();
+    }
+  }
 });
 
-/* =========================================
+/* =====================================
  INICIAR
-========================================= */
+===================================== */
 
 async function iniciar(){
- try{
-  await cargarCatalogo();
- }catch(error){
-  console.error(error);
-  $("status").textContent="No se pudo cargar el catálogo.";
- }
+  try{
+    await cargarCatalogo();
+  }catch(error){
+    console.error(error);
+    $("status").textContent = "No se pudo cargar el catálogo.";
+  }
 }
 
 iniciar();
 
- function volverPrincipal() {
-  window.location.href =
-    "https://lincarter208-beep.github.io/Pr-stamo/Lin-index.html";
- }
 </script>
 </body>
 </html>
