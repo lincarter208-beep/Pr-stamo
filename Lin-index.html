@@ -1729,6 +1729,7 @@ async function iniciarAplicacion(){
 
   await cargarBanners();
   await actualizar();
+  await cargarTopSemanal();
 
   if(!catalogoCompleto.length){
     $("status").textContent = "No se pudo conectar con los catálogos.";
@@ -1766,17 +1767,9 @@ async function actualizarContenidoCompleto(){
     }
 
     combinarCatalogos();
-await cargarBanners();
-await actualizar();
-await cargarBanners();
-await actualizar();
 
-// CARGAR TOP 10 SEMANAL
-await cargarTopSemanal();
-
-if(!catalogoCompleto.length){
-  $("status").textContent = "No se pudo conectar con los catálogos.";
-  }
+    await cargarBanners();
+    await actualizar();
 
     boton.textContent = "✓ ACTUALIZADO";
 
@@ -1789,7 +1782,7 @@ if(!catalogoCompleto.length){
     boton.disabled = false;
     boton.textContent = "↻ ACTUALIZAR CONTENIDO";
   },2200);
-}
+  }
 
 $("btnActualizarContenido").addEventListener("click",()=>{
   $("menu").classList.add("hidden");
