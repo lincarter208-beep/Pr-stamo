@@ -367,6 +367,26 @@ html, body {
 </button>
 
 </div>
+ 
+<!-- BOTÓN FLOTANTE PEDIR CONTENIDO -->
+<button id="btnPedidoFlotante" onclick="abrirVentanaPedidos()">
+  📩 Pedir contenido
+</button>
+
+<!-- VENTANA DE PEDIDOS -->
+<div id="ventanaPedidos">
+  <div class="pedidos-caja">
+    <div class="pedidos-header">
+      <span>📩 Pedir contenido</span>
+      <button onclick="cerrarVentanaPedidos()">✕</button>
+    </div>
+
+    <iframe
+      src="https://lincarter208-beep.github.io/-lin-pedidos/pedidos-index.html"
+      title="Pedir contenido">
+    </iframe>
+  </div>
+</div>
 
 <main>
   <div class="search-area" id="searchArea">
